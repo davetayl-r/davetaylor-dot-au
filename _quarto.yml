@@ -20,6 +20,8 @@ website:
         href: index.qmd
       - text: "Projects"
         href: projects.qmd
+      - text: "Research"
+        href: research.qmd  
       - text: "Posts"
         href: posts.qmd
       - text: "Photos"
