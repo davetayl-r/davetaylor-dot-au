@@ -193,7 +193,7 @@
     "href": "posts.html",
     "title": "Posts",
     "section": "",
-    "text": "I’m not entirely sure kind of occasional missives will end up here. You might find some updates to some projects that I’m working on, or even the odd bikepacking route!\n\n\n\n\n\n\n\n\nNo matching items"
+    "text": "I’m not entirely sure kind of occasional missives will end up here. You might find some updates to some projects that I’m working on, or even the odd bikepacking route!\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nWhere can we remember them?\n\n\nUsing Commonwealth War Graves Commission data to map the locations of cemeteries and memorials to Commonwealth soldiers from the First and Second World Wars.\n\n\n\n\n\n\nNov 11, 2015\n\n\n\n\n\n\nNo matching items"
   },
   {
     "objectID": "research.html#technical-reports",
@@ -222,5 +222,61 @@
     "title": "Research",
     "section": "Selected technical reports",
     "text": "Selected technical reports\nTaylor, D., Featherston, R., Ott, E., Rowland, J., Newton, B., & Shlonsky, A. (2023). A network meta-analysis of employment and skills programmes and interventions designed to assist young people to enter the labour market in high income countries. Youth Futures Foundation. https://www.doi.org/10.13140/RG.2.2.32461.82406\nTaylor, D., Roberts, J., Rose, V., Ng, J., Chakraborty, S., Gyani, A., Harrigan, S., & Shlonsky, A. (2020). Evaluation of the Homeless Youth Assistance Program: Final Report. Centre for Evidence and Implementation. http://www.doi.org/10.13140/RG.2.2.32327.82081"
+  },
+  {
+    "objectID": "posts/where-can-we-remember-them/index.html",
+    "href": "posts/where-can-we-remember-them/index.html",
+    "title": "Where can we remember them?",
+    "section": "",
+    "text": "Ninety-seven years ago to the day, after more than four years of continuous fighting, the guns of the Western Front fell silent and an armistice was signed. In the years following the end of the First World War the moment when hostilities ended has become synonymous with the remembrance of those who died in the world wars.\nTo commemorate Remembrance Day this year we’ve used data from the Commonwealth War Graves Commission (CWGC) to plot the location of cemeteries and memorials to Commonwealth soldiers who died whilst on active service during the First and Second World Wars. These soldiers served and died in places far from home, from Gallipoli to Nigeria.\nFrom Murmansk to Turkmenistan and Gaza to Waziristan every war memorial tells a story. We encourage you to use our app to uncover one. You can select one or more countries and run our animated map for either the First or Second World War. Each circle represents the number of casualties that are commemorated at that location for that date per country, with the size relative to the number of casualties. If you pause the animation and click on a circle, you can zoom to locate the memorial and follow a link in the popup to the CWGC website to learn more about it.\nBy arranging these data as a time series we sought to show the scale of the daily casualties that were suffered during the stalemate battles of the Western Front. Some of these are well known, others are not. In preparing the data we began investigating various spikes in the time series and began searching for their proximate causes.\nWe found it surprising to learn that Australia’s darkest day in World War I occurred at the unheralded Battle of Broodseinde with 6,423 casualties. United Kingdom forces, by contrast, suffered those sorts of casualties with alarming regularity.\nThe disparate theatres of conflict and smaller scale battles in the Second World War don’t show the same pronounced spikes as the First World War data. A notable exception is the Fall of Singapore, where the British Indian Army suffered their worst casualties of the war.\nThe app highlights campaigns and battles overlooked by history. We read into the exploits of the UK’s Fourteenth or ‘Forgotten’ Army after observing the heavy casualties that they sustained during the Burma Campaign.\nSome historical quirks emerged from the data, we were particularly surprised to learn that the British Indian Army kept fighting following the Japanese surrender, as they were called into fight against pro-Independence Indonesian forces in the Battle of Surabaya during the Indonesian National Revolution."
+  },
+  {
+    "objectID": "posts/where-can-we-remember-them/index.html#credits",
+    "href": "posts/where-can-we-remember-them/index.html#credits",
+    "title": "Where can we remember them?",
+    "section": "Credits:",
+    "text": "Credits:\nProduced by: Andrew Taylor, Dave Taylor and Louis Durant.\nData source: Commonwealth War Graves Commission\nPlatform: For the technically minded our app was built using R and Shiny using the Leaflet and Dygraphs packages."
+  },
+  {
+    "objectID": "CLAUDE.html",
+    "href": "CLAUDE.html",
+    "title": "CLAUDE.md",
+    "section": "",
+    "text": "This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.\n\n\nA personal academic website for Dave Taylor (Research Fellow, Monash University) built with Quarto. Deployed to GitHub Pages via the docs/ output directory at www.davetaylor.au.\n\n\n\n# Preview site locally (port 22222, auto-reloads)\nquarto preview\n\n# Render the full site to docs/\nquarto render\n\n# Render a single file\nquarto render posts/my-post/index.qmd\n\n# R: install a package and update lockfile\nRscript -e 'renv::install(\"packagename\"); renv::snapshot()'\n\n# R: restore packages from lockfile\nRscript -e 'renv::restore()'\n\n# Python: activate venv and install packages\nsource .venv/bin/activate\npip install packagename\npip freeze &gt; requirements.txt\n\n\n\nSite structure is defined in _quarto.yml. Content lives in: - index.qmd — home/about page (uses about: jolla template) - projects/ — grid listing; each project is a subfolder with index.qmd - research/ — academic publications and reports - posts/ — blog posts - photos/ — photo gallery - _metadata.yml files in each content subfolder set freeze: auto and title-block-banner: true\nExecution freezing: _quarto.yml sets freeze: true globally, meaning code chunks are not re-executed unless you explicitly render with --no-freeze or set freeze: false in a document. Frozen outputs are stored in _freeze/.\nExtensions (in _extensions/): - fontawesome —  shortcodes - mcanouil/iconify —  shortcodes with sizing\nStyling: Custom SCSS at html/styles.scss. Fonts are Montserrat (h1) and Roboto (body). Brand colours: burnt-orange #E06632 (h1), light-orange #FB9E07 (links). Code blocks use Merbivore Soft theme.\n\n\n\nPush to main — GitHub Pages serves from the docs/ directory. The CNAME file is copied into docs/ on render (configured in _quarto.yml under project.resources). No CI/CD pipeline; deployment is manual (quarto render then commit and push docs/).\n\n\n\n\nR: managed by renv. The .Rprofile auto-activates it. Run renv::snapshot() after installing packages to update the lockfile.\nPython: .venv/ virtual environment (Python 3.14). Activate with source .venv/bin/activate. Dependencies tracked in requirements.txt."
+  },
+  {
+    "objectID": "CLAUDE.html#project-overview",
+    "href": "CLAUDE.html#project-overview",
+    "title": "CLAUDE.md",
+    "section": "",
+    "text": "A personal academic website for Dave Taylor (Research Fellow, Monash University) built with Quarto. Deployed to GitHub Pages via the docs/ output directory at www.davetaylor.au."
+  },
+  {
+    "objectID": "CLAUDE.html#common-commands",
+    "href": "CLAUDE.html#common-commands",
+    "title": "CLAUDE.md",
+    "section": "",
+    "text": "# Preview site locally (port 22222, auto-reloads)\nquarto preview\n\n# Render the full site to docs/\nquarto render\n\n# Render a single file\nquarto render posts/my-post/index.qmd\n\n# R: install a package and update lockfile\nRscript -e 'renv::install(\"packagename\"); renv::snapshot()'\n\n# R: restore packages from lockfile\nRscript -e 'renv::restore()'\n\n# Python: activate venv and install packages\nsource .venv/bin/activate\npip install packagename\npip freeze &gt; requirements.txt"
+  },
+  {
+    "objectID": "CLAUDE.html#architecture",
+    "href": "CLAUDE.html#architecture",
+    "title": "CLAUDE.md",
+    "section": "",
+    "text": "Site structure is defined in _quarto.yml. Content lives in: - index.qmd — home/about page (uses about: jolla template) - projects/ — grid listing; each project is a subfolder with index.qmd - research/ — academic publications and reports - posts/ — blog posts - photos/ — photo gallery - _metadata.yml files in each content subfolder set freeze: auto and title-block-banner: true\nExecution freezing: _quarto.yml sets freeze: true globally, meaning code chunks are not re-executed unless you explicitly render with --no-freeze or set freeze: false in a document. Frozen outputs are stored in _freeze/.\nExtensions (in _extensions/): - fontawesome —  shortcodes - mcanouil/iconify —  shortcodes with sizing\nStyling: Custom SCSS at html/styles.scss. Fonts are Montserrat (h1) and Roboto (body). Brand colours: burnt-orange #E06632 (h1), light-orange #FB9E07 (links). Code blocks use Merbivore Soft theme."
+  },
+  {
+    "objectID": "CLAUDE.html#deployment",
+    "href": "CLAUDE.html#deployment",
+    "title": "CLAUDE.md",
+    "section": "",
+    "text": "Push to main — GitHub Pages serves from the docs/ directory. The CNAME file is copied into docs/ on render (configured in _quarto.yml under project.resources). No CI/CD pipeline; deployment is manual (quarto render then commit and push docs/)."
+  },
+  {
+    "objectID": "CLAUDE.html#environments",
+    "href": "CLAUDE.html#environments",
+    "title": "CLAUDE.md",
+    "section": "",
+    "text": "R: managed by renv. The .Rprofile auto-activates it. Run renv::snapshot() after installing packages to update the lockfile.\nPython: .venv/ virtual environment (Python 3.14). Activate with source .venv/bin/activate. Dependencies tracked in requirements.txt."
   }
 ]

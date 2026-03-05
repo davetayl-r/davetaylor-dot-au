@@ -48,3 +48,9 @@ rsconnect/
 /.quarto/
 
 /.luarc.json
+
+# Python virtual environment
+.venv/
+
+# Claude Code local settings
+.claude/

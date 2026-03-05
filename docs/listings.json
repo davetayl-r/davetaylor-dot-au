@@ -13,7 +13,9 @@
   },
   {
     "listing": "/posts.html",
-    "items": []
+    "items": [
+      "/posts/where-can-we-remember-them/index.html"
+    ]
   },
   {
     "listing": "/research.html",
