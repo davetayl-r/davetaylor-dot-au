@@ -1,0 +1,69 @@
+- title: "Housing and Support Interventions for Homeless Youth in High-Income Countries: A Systematic Review"
+  path: "https://journals.sagepub.com/doi/full/10.1177/10497315251415139"
+  date: "2026-02-01"
+  venue: "Research on Social Work Practice"
+  citation: "Taylor, D., Vecchio, S., Baidawi, S., & Shlonsky, A. Research on Social Work Practice. 10497315251415139."
+  categories: [Youth Homelessness, Systematic Review, Housing, Evidence Synthesis]
+  article: "https://journals.sagepub.com/doi/full/10.1177/10497315251415139"
+  supplementary: "https://davetayl-r.github.io/youth-homelessness-review/youth-homelessness-review-supplementary-material.html"
+  github: "https://github.com/davetayl-r/youth-homelessness-review"
+  open_access: true
+
+- title: "Examining the impact of an accommodation and support intervention in reducing homelessness amongst care leavers in Australia"
+  path: "https://www.sciencedirect.com/science/article/pii/S0190740925004803?via%3Dihub"
+  date: "2025-01-01"
+  venue: "Children and Youth Services Review"
+  citation: "Taylor, D., Roberts, J., Rose, V., Gyani, A., & Shlonsky, A. A hybrid type-1 implementation-effectiveness study using propensity score methods. Children and Youth Services Review, 179, 108597."
+  categories: [Care Leavers, Impact Evaluation, Propensity Score Methods, Applied Causal Inference, Implementation Science]
+  article: "https://www.sciencedirect.com/science/article/pii/S0190740925004803?via%3Dihub"
+  supplementary: "https://davetayl-r.github.io/pyi-impact-study/pyi-impact-study-supplementary-material.html"
+  github: "https://github.com/davetayl-r/pyi-impact-study"
+  report: "http://www.doi.org/10.13140/RG.2.2.18377.66404"
+  open_access: true
+
+- title: "Systematic Review and Meta-Analysis of Policies and Interventions that Improve Health, Psychosocial, and Economic Outcomes for Young People Leaving the Out-of-Home Care System"
+  path: "https://journals.sagepub.com/doi/10.1177/15248380241253041"
+  date: "2024-01-01"
+  venue: "Trauma, Violence, & Abuse"
+  citation: "Taylor, D., Albers, B., Mann, G., Lewis, J., Taylor, R., Mendes, P., Macdonald, G., & Shlonsky, A. Trauma, Violence, & Abuse, 25(5), 3534–3554."
+  categories: [Care Leavers, Systematic Review, Meta-Analysis, Evidence Synthesis]
+  article: "https://journals.sagepub.com/doi/10.1177/15248380241253041"
+  supplementary: "https://davetayl-r.github.io/care-leaver-review/care-leaver-review-supplementary-material.html"
+  github: "https://github.com/davetayl-r/care-leaver-review"
+  report: "http://www.doi.org/10.13140/RG.2.2.24525.56809"
+  open_access: true
+
+- title: "Interventions that Address Institutional Child Maltreatment: An Evidence and Gap Map"
+  path: "https://doi.org/10.1177/10497315221115867"
+  date: "2023-01-01"
+  venue: "Research on Social Work Practice"
+  citation: "Finch, M., Featherston, R., Chakraborty, S., Bjørndal, L., Mildon, R., Albers, B., Fiennes, C., Taylor, D. J. A., Schachtman, R., Yang, T., & Shlonsky, A. Research on Social Work Practice, 33(4), 437–459."
+  categories: [Child Maltreatment, Evidence & Gap Map, Evidence Synthesis]
+  article: "https://doi.org/10.1177/10497315221115867"
+
+- title: "Interventions that address institutional child maltreatment: An evidence and gap map"
+  path: "https://doi.org/10.1002/cl2.1139"
+  date: "2021-06-01"
+  venue: "Campbell Systematic Reviews"
+  citation: "Finch, M., Featherston, R., Chakraborty, S., Bjørndal, L., Mildon, R., Albers, B., Fiennes, C., Taylor, D. J. A., Schachtman, R., Yang, T., & Shlonsky, A. Campbell Systematic Reviews, 17(1), e1139."
+  categories: [Child Maltreatment, Evidence & Gap Map, Evidence Synthesis]
+  article: "https://doi.org/10.1002/cl2.1139"
+  open_access: true
+
+- title: "Protocol for a systematic review of policies, programs or interventions designed to improve health and wellbeing of young people leaving the out-of-home care system"
+  path: "https://doi.org/10.1186/s13643-021-01792-5"
+  date: "2021-01-01"
+  venue: "Systematic Reviews"
+  citation: "Taylor, D., Shlonsky, A., Albers, B., Chakraborty, S., Lewis, J., Mendes, P., Macdonald, G., & Williams, K. Systematic Reviews, 10(1), 1–9."
+  categories: [Care Leavers, Systematic Review, Protocol, Evidence Synthesis]
+  article: "https://doi.org/10.1186/s13643-021-01792-5"
+  open_access: true
+
+- title: "Health policy and system support to optimise community health worker programmes: An abridged WHO guideline"
+  path: "https://doi.org/10.1016/S2214-109X(18)30482-0"
+  date: "2018-01-01"
+  venue: "The Lancet Global Health"
+  citation: "Cometto, G., Ford, N., Pfaffman-Zambruni, J., Akl, E. A., Lehmann, U., McPake, B., Ballard, M., Kok, M., Najafizada, M., Olaniran, A., Ajuebor, O., Perry, H. B., Scott, K., Albers, B., Shlonsky, A., & Taylor, D. The Lancet Global Health, 6(12), e1397–e1404."
+  categories: [Global Health, Community Health Workers, World Health Organisation, Guideline, Evidence Synthesis]
+  article: "https://doi.org/10.1016/S2214-109X(18)30482-0"
+  open_access: true

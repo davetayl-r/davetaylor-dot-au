@@ -1,10 +1,10 @@
 ---
 title: "Projects"
-listing: 
-  contents: projects 
-  type: grid 
-  sort: "date desc" 
-  categories: false 
+description: "Details on selected projects"
+listing:
+  contents: projects
+  template: html/df-projects.ejs
+  sort: "date desc"
 ---
 
 Here you'll find information about some of the research projects I've worked on. I try to make all my work as open as possible, so you'll find links to publications, registrations and code repositories where available. If you have any questions about any of these projects, please don't hesitate to get in touch.

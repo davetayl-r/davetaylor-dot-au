@@ -1,0 +1,14 @@
+<div class="df-index">
+<% for (const item of items) { %>
+<% let dstr = ""; if (item.date) { try { const d = new Date(item.date); if (!isNaN(d)) dstr = d.toLocaleDateString("en-AU", { year: "numeric", month: "short", day: "numeric" }); } catch (e) {} } %>
+<div class="df-row">
+<div class="df-row__lead"><% if (dstr) { %><time class="df-row__date"><%= dstr %></time><% } %></div>
+<div class="df-row__body">
+<% if (item.categories && item.categories.length) { %><div class="df-row__cats"><% for (const c of item.categories) { %><a href="tags.html#tag=<%= encodeURIComponent(c) %>"><%= c %></a><% } %></div><% } %>
+<a class="df-row__title" href="<%= item.path %>"><%= item.title %></a>
+<% if (item.description) { %><p class="df-row__desc"><%= item.description %></p><% } %>
+<span class="df-row__more">Read</span>
+</div>
+</div>
+<% } %>
+</div>

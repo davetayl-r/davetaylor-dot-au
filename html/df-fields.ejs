@@ -1,0 +1,11 @@
+<%
+// Aggregate the unique categories across the listed content (projects), build linked tags.
+const set = new Set();
+for (const item of items) { (item.categories || []).forEach(c => set.add(c)); }
+const cats = [...set].sort((a, b) => a.localeCompare(b));
+%>
+<div class="df-fields">
+<% for (const c of cats) { %>
+<a class="df-tag" href="tags.html#tag=<%= encodeURIComponent(c) %>"><%= c %></a>
+<% } %>
+</div>

@@ -1,0 +1,17 @@
+<div class="pub-table">
+<% for (const item of items) { %>
+<% const yr = item.date ? new Date(item.date).getFullYear() : ""; %>
+<div class="pub"><div class="pub__year"><%= yr %></div><div class="pub__body">
+<div class="pub__meta"><% if (item.venue) { %><span class="pub__venue"><%= item.venue %></span><% } %><% if (item.open_access) { %><span class="pub__oa"><iconify-icon icon="academicons:open-access" aria-label="Open Access" title="Open Access"></iconify-icon> Open Access</span><% } %></div>
+<p class="pub__title"><%= item.title %></p>
+<% if (item.citation) { %><p class="pub__cite"><%= item.citation %></p><% } %>
+<div class="pub__links">
+<% if (item.article) { %><a href="<%= item.article %>">Article</a><% } %>
+<% if (item.supplementary) { %><a href="<%= item.supplementary %>">Supplementary</a><% } %>
+<% if (item.github) { %><a href="<%= item.github %>">GitHub</a><% } %>
+<% if (item.report) { %><a href="<%= item.report %>">Report</a><% } %>
+</div>
+<% if (item.categories && item.categories.length) { %><div class="pub__tags"><% for (const c of item.categories) { %><a class="pub__tag" href="tags.html#tag=<%= encodeURIComponent(c) %>"><%= c %></a><% } %></div><% } %>
+</div></div>
+<% } %>
+</div>

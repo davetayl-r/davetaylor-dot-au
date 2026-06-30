@@ -1,183 +1,535 @@
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@600&family=Roboto:wght@300&display=swap');
-
-/* ... rest of your SCSS code ... */
-
-
 /*-- scss:defaults --*/
+// ============================================================
+// DATA-FORWARD — Quarto theme (port of the design-lab mockup)
+// IBM Plex Sans + Mono · ink/white/grid · orange highlights
+// ============================================================
 
-/* From https://github.com/andrewheiss/ath-quarto/blob/main/html/ath.scss */
+$df-lab:    #f8fafb;
+$df-ink:    #12181f;
+$df-grid:   #e2e8f0;
+$df-grid-2: #eef2f6;
+$df-signal: #e06632;
+$df-muted:  #64748b;
+$df-muted-d:#8b9bb0;
+$df-paper:  #ffffff;
 
-$white:    #ffffff !default;
-$gray-100: #f8f9fa !default;
-$gray-200: #e9ecef !default;
-$gray-300: #dee2e6 !default;
-$gray-400: #ced4da !default;
-$gray-500: #adb5bd !default;
-$gray-600: #868e96 !default;
-$gray-700: #495057 !default;
-$gray-800: #373a3c !default;
-$gray-900: #212529 !default;
-$black:    #000000 !default;
+// fonts
+$font-family-sans-serif: "IBM Plex Sans", system-ui, -apple-system, sans-serif !default;
+$font-family-monospace:  "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace !default;
+$headings-font-family:   "IBM Plex Sans", system-ui, sans-serif !default;
 
-$blue:    #2780e3 !default;
-$indigo:  #6610f2 !default;
-$purple:  #170C3A !default;
-$pink:    #A52C60 !default;
-$red:     #CF4446 !default;
-$orange:  #EE6A24 !default;
-$burnt-orange: #E06632 !default;
-$light-orange:  #FB9E07 !default;
-$yellow:  #F6D645 !default;
-$green:   #118230 !default;
-$teal:    #068194 !default;
-$cyan:    #3093CF !default;
+// base
+$body-bg:    $df-lab;
+$body-color: $df-ink;
+$primary:    $df-signal;
+$link-color: $df-signal;
+$link-decoration: none;
+$border-color: $df-grid;
+$font-size-root: 17px;
 
-$primary:   $gray-900!default;
-$secondary: $gray-700 !default;
-$success:   $green !default;
-$info:      $cyan !default;
-$warning:   $orange !default;
-$danger:    $red !default;
-$light:     $gray-400 !default;
-$dark:      $black !default;
+// headings
+$headings-font-weight: 600;
+$h1-font-size: 2.4rem;
 
+// navbar (light second tier; dark masthead is injected above it)
+$navbar-bg: #ffffff;
+$navbar-fg: $df-muted;
+$navbar-hl: $df-ink;
 
+// footer (dark)
+$footer-bg: $df-ink;
+$footer-fg: $df-muted-d;
 
-// Links
-$link-color: $light-orange !default;
-$link-decoration: none !default;
-$link-hover-color: $red !default;
-$link-hover-decoration: underline !default;
-
-// Footer
-$footer-bg: $gray-500 !default;
-$footer-fg: $gray-300 !default;
-
-// Inline code
-$code-bg: $gray-200 !default;
-$code-color: $gray-900 !default;
-
-// TOC
-$toc-color: $orange;
-$toc-font-size: 1em;
-
-// Code copy
-$btn-code-copy-color-active: $orange !default;
-
-/*-- typography --*/
-
-h1 {
-    font-family: 'Montserrat', sans-serif;
-    font-weight: 600;
-    color: $burnt-orange;
-}
-
-h2 {
-    font-family: 'Roboto', sans-serif;
-    font-weight: 700;  /* Making h2 bold for emphasis */
-    font-size: 1.5em;  /* Adjust size as needed, larger than h3 and h4 */
-    color: #000000;    /* Black color */
-}
-
-h3 {
-    font-family: 'Roboto', sans-serif;
-    font-weight: 700;  /* Also bold but smaller than h2 */
-    font-size: 1.25em;  /* Adjust size as needed, smaller than h2 but larger than h4 */
-    color: #000000;    /* Black color */
-}
-
-h4 {
-    font-family: 'Roboto', sans-serif;
-    font-weight: 400;  /* Regular weight, making it less emphasized than h2 and h3 */
-    font-size: 1.125em;  /* Adjust size as needed, smaller than h2 and h3 */
-    color: #000000;    /* Black color */
-}
-
-body {
-    font-family: 'Roboto', sans-serif;
-    font-weight: 400;  /* This corresponds to the weight you imported */
-}
+// code
+$code-color: #b5446e;
+$code-bg: $df-grid-2;
 
 /*-- scss:rules --*/
 
-.blog-post h1 {
-    color: white;
+:root {
+  --df-lab: #{$df-lab};
+  --df-ink: #{$df-ink};
+  --df-grid: #{$df-grid};
+  --df-grid-2: #{$df-grid-2};
+  --signal: #{$df-signal};
+  --muted: #{$df-muted};
+  --muted-d: #{$df-muted-d};
+  --paper: #{$df-paper};
+  --mono: #{$font-family-monospace};
+  --sans: #{$font-family-sans-serif};
 }
 
-.code-block {
-    background-color: #1C1C1C;  /* Merbivore Soft background */
-    color: #E6E1DC;  /* Merbivore Soft text color */
-    border: none;  /* Remove border */
-    padding: 1em;  /* Add some padding */
-    overflow-x: auto;  /* Enable horizontal scrolling if necessary */
-    font-family: "Monaco", "Courier New", monospace;  /* Monospace font */
-    
-    /* Merbivore Soft syntax highlighting colors */
-    .keyword { color: #FC803A; }
-    .string { color: #8EC65F; }
-    .number { color: #FFC48C; }
-    .comment { color: #AC4BB8; }
-    /* ... add other syntax highlighting colors as needed ... */
+// ---- faint instrument grid behind everything ----
+body {
+  background-image:
+    linear-gradient(var(--df-grid-2) 1px, transparent 1px),
+    linear-gradient(90deg, var(--df-grid-2) 1px, transparent 1px);
+  background-size: 28px 28px;
+  background-position: -1px -1px;
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.62;
 }
 
+a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+// ---- container width to match mockup ----
+.page-columns,
+main.content { max-width: none; }
+#quarto-content > * { }
+
+// ============================================================
+// TWO-TIER HEADER
+//   #df-masthead  — dark band, logo + tagline (injected via masthead.html)
+//   .navbar       — light, monospace nav, orange active marker (sticky)
+// ============================================================
+// dark masthead delivered via Quarto's announcement bar (renders above the navbar, static)
+#quarto-announcement {
+  display: block !important;       // override Quarto's initial .hidden -> static, no JS needed
+  visibility: visible !important;
+  opacity: 1 !important;
+  background: var(--df-ink) !important;
+  color: #fff;
+  border: 0 !important;
+  border-bottom: 1px solid #000 !important;
+  border-radius: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+#quarto-announcement .quarto-announcement-content { padding: 0 !important; width: 100%; }
+#quarto-announcement .btn-close, #quarto-announcement button { display: none !important; }
+.df-masthead__inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 1.5rem 1.5rem;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+}
+// align the navbar's inner row with the masthead inner (same 1080 centred)
+.navbar > .navbar-container,
+.navbar > .container-fluid {
+  max-width: 1080px;
+  margin-inline: auto;
+}
+.df-masthead__logo img {
+  height: 34px; width: auto; display: block;
+  filter: brightness(0) invert(1); // crisp white wordmark on dark
+}
+.df-masthead__role {
+  font-family: var(--mono); font-size: .68rem; letter-spacing: .14em;
+  text-transform: uppercase; color: var(--muted-d);
+}
+@media (max-width: 700px) {
+  .df-masthead__inner { padding: 1.1rem 1.2rem; }
+  .df-masthead__role { display: none; }
+}
+
+// navbar = the light second tier (Quarto's fixed-top headroom handles pinning)
 .navbar {
-    font-family: 'Roboto', sans-serif;
+  border-bottom: 1px solid var(--df-grid);
+  padding-top: .1rem; padding-bottom: .1rem;
+  font-family: var(--mono);
+  background: #ffffff !important;
+}
+.navbar-nav .nav-link {
+  text-transform: uppercase;
+  font-size: .72rem;
+  letter-spacing: .12em;
+  padding: .95rem .8rem !important;
+  position: relative;
+  color: var(--muted) !important;
+}
+.navbar-nav .nav-link:hover { color: var(--df-ink) !important; }
+.navbar-nav .nav-link.active { color: var(--df-ink) !important; }
+.navbar-nav .nav-link.active::after {
+  content: "";
+  position: absolute; left: .8rem; right: .8rem; bottom: .3rem;
+  height: 2px; background: var(--signal);
+}
+// social icons on the right
+.navbar .nav-item iconify-icon,
+.navbar .navbar-nav .nav-link iconify-icon { color: var(--muted); font-size: 1.05rem; }
+.navbar .nav-link:hover iconify-icon { color: var(--df-ink); }
+
+// ============================================================
+// TITLE BLOCK
+// ============================================================
+#title-block-header {
+  margin-bottom: 1.8rem;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+// the home page has no title — kill Quarto's empty bordered title block (the stray line)
+#title-block-header:empty { display: none; }
+body:not(.df-has-title) #title-block-header:empty { display: none; }
+#title-block-header .quarto-title .title,
+.content h1 {
+  font-family: var(--sans);
+  font-weight: 600;
+  letter-spacing: -.02em;
+  line-height: 1.05;
+  font-size: clamp(1.9rem, 5vw, 3rem);
+}
+// orange rule always appears after the title, whether or not a description follows
+#title-block-header .quarto-title { padding-bottom: 2rem; border-bottom: 2px solid var(--signal); }
+// description: mono kicker below the orange rule
+#title-block-header .description {
+  display: block;
+  font-family: var(--mono);
+  font-size: .8rem;
+  letter-spacing: .025em;
+  color: var(--muted);
+  font-weight: 400;
+  padding-top: 1rem;
+  line-height: 1.65;
+}
+#title-block-header .quarto-title .subtitle,
+.quarto-title-block .subtitle {
+  font-size: clamp(1.02rem, 2.4vw, 1.18rem);
+  color: #2b3744;
+  margin-top: .6rem;
+  font-weight: 400;
+}
+// category pills hidden — tags are shown in the sidebar on project pages and via the Topics page
+.quarto-title .quarto-categories { display: none; }
+.quarto-title .quarto-categories .quarto-category {
+  font-family: var(--mono);
+  font-size: .62rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  border: 1px solid var(--df-grid);
+  background: var(--paper);
+  color: var(--muted);
+  border-radius: 0;
+  padding: .2rem .55rem;
+  opacity: 1;
 }
 
+// page banners (content folders set title-block-banner) -> tidy instrument banner
+.quarto-title-banner {
+  background: var(--df-ink);
+  margin-bottom: 2rem;
+}
+.quarto-title-banner .title { color: #fff; }
+.quarto-title-banner .description, .quarto-title-banner .subtitle { color: var(--muted-d); }
+
+// section headings inside content
+.content h2 {
+  font-size: 1.25rem;
+  margin-top: 2.4rem;
+  padding-bottom: .45rem;
+  border-bottom: 1px solid var(--df-grid);
+  display: flex; align-items: baseline; gap: .55rem;
+}
+.content h2::before {
+  content: ""; width: 9px; height: 9px; background: var(--signal);
+  display: inline-block; flex: 0 0 auto;
+}
+.content h3 {
+  font-family: var(--mono);
+  font-size: .82rem; letter-spacing: .06em; text-transform: uppercase;
+  color: var(--muted); margin-top: 1.6rem;
+}
+
+// ============================================================
+// LISTINGS (projects / posts / photos) — instrument cards
+// ============================================================
+.quarto-listing { margin-top: 1.6rem; }
+.quarto-grid-item.card,
+.quarto-listing-cols-3 .card {
+  border: 1px solid var(--df-grid);
+  border-radius: 0;
+  border-top: 2px solid transparent;
+  background: var(--paper);
+  box-shadow: none;
+  transition: border-color .15s ease, background .15s ease;
+}
+.quarto-grid-item.card:hover { border-top-color: var(--signal); background: var(--df-grid-2); }
+.quarto-grid-item .card-title, .card .card-title {
+  font-family: var(--sans); font-weight: 600; font-size: 1.08rem;
+}
+.quarto-grid-item .card-text, .card .listing-description {
+  color: var(--muted); font-size: .92rem;
+}
+.quarto-grid-item .listing-categories { gap: .35rem; }
+.quarto-grid-item .listing-category {
+  font-family: var(--mono); font-size: .6rem; letter-spacing: .06em;
+  text-transform: uppercase; border: 1px solid var(--df-grid);
+  color: var(--muted); border-radius: 0; padding: .15rem .45rem;
+}
+.quarto-grid-item .card-img-top, .card img.thumbnail-image {
+  border-radius: 0; border-bottom: 1px solid var(--df-grid);
+}
+.listing-date { font-family: var(--mono); font-size: .72rem; color: var(--muted); }
+
+// ---- custom index rows (projects / posts) — echoes the publications table ----
+.df-index { border: 1px solid var(--df-grid); background: var(--paper); margin-top: 1.6rem; }
+.df-row {
+  position: relative;
+  display: grid; grid-template-columns: 172px 1fr;
+  border-bottom: 1px solid var(--df-grid);
+  transition: background .15s ease;
+}
+.df-row:last-child { border-bottom: 0; }
+.df-row:hover { background: var(--df-grid-2); }
+.df-row__lead {
+  border-right: 1px solid var(--df-grid);
+  padding: 1.15rem; display: flex; align-items: flex-start;
+}
+.df-row__thumb { width: 100%; aspect-ratio: 4 / 3; object-fit: contain; }
+.df-row__date { font-family: var(--mono); font-weight: 600; font-size: 1rem; color: var(--df-ink); line-height: 1.35; }
+.df-row__body { padding: 1.15rem 1.2rem; min-width: 0; }
+.df-row__cats { display: flex; flex-wrap: wrap; gap: .35rem; margin-bottom: .55rem; position: relative; z-index: 1; }
+.df-row__cats span, .df-row__cats a {
+  font-family: var(--mono); font-size: .6rem; letter-spacing: .1em; text-transform: uppercase;
+  color: #0f766e; border: 1px solid rgba(15,118,110,.35); background: rgba(15,118,110,.06);
+  padding: .16rem .45rem; text-decoration: none;
+  transition: border-color .15s, color .15s;
+}
+.df-row__cats a:hover { border-color: #0f766e; color: #0b5a52; }
+.df-row__title {
+  display: block;
+  font-family: var(--sans); font-weight: 600; font-size: 1.12rem; line-height: 1.3;
+  color: var(--df-ink); text-decoration: none;
+}
+.df-row__title::after { content: ""; position: absolute; inset: 0; } // stretched link over the whole row
+.df-row:hover .df-row__title { color: var(--signal); }
+.df-row__desc { font-size: .92rem; color: var(--muted); margin: .35rem 0 .65rem; line-height: 1.5; }
+.df-row__more { font-family: var(--mono); font-size: .72rem; letter-spacing: .06em; color: var(--df-ink); }
+.df-row:hover .df-row__more { color: var(--signal); }
+.df-row__more::after { content: " →"; }
+@media (max-width: 600px) {
+  .df-row { grid-template-columns: 1fr; }
+  .df-row__lead { border-right: 0; border-bottom: 1px solid var(--df-grid); }
+  .df-row__thumb { max-width: 240px; }
+}
+
+// ============================================================
+// FOOTER
+// ============================================================
 .nav-footer {
-    color: $gray-900; 
-    align-items: flex-start;  // Align all flex items to the top
-    flex-wrap: wrap;
-    border: 0 !important;
-    min-height: 3em;
-    //font-family: $footer-font-family;
-
-    a {
-        color: $primary;
-    }
-
-    .faux-block {
-        display: block;
-        padding-bottom: 0.4em;
-    }
-
-    // In the default Quarto template, .nav-footer-center has position: absolute 
-    // turned on, which makes the div not be a flex item
-    // This changes that so that it *is* a flex item
-    .nav-footer-center {
-        text-align: center;
-        position: inherit;
-        margin-top: 0;
-
-        @media (max-width: map-get($grid-breakpoints, md)) {
-            margin-top: 0.5em;
-            margin-bottom: 1.5em;
-        }
-    }
-
-    // When the screen is medium or smaller, make each footer chunk be 100% width 
-    // and centered; otherwise make them be 33% width and left/right/centerd
-    .nav-footer-left,
-    .nav-footer-right,
-    .nav-footer-center {
-        text-align: center;
-        width: 100%;
-        min-height: 2em;
-    }
-
-    @media (min-width: map-get($grid-breakpoints, md)) {
-        .nav-footer-left {
-            text-align: left;
-        }
-
-        .nav-footer-right {
-            text-align: right;
-        }
-
-        .nav-footer-left,
-        .nav-footer-right,
-        .nav-footer-center {
-            flex: 1 1 33%;
-        }
-    }
+  border-top: 1px solid #000;
+  font-family: var(--mono);
+  font-size: .8rem;                  // a bit bigger
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--muted-d);
+  padding-top: 1.9rem !important;
+  padding-bottom: 1.6rem !important;
+  // pull content in to the same ~1080 column as the rest of the site (bg stays full-width)
+  padding-left: max(1.5rem, calc((100% - 1080px) / 2)) !important;
+  padding-right: max(1.5rem, calc((100% - 1080px) / 2)) !important;
+  align-items: center;
 }
+.nav-footer a { color: var(--signal); }
+.nav-footer a:hover { color: #fff; }
+.faux-block { display: block; }
+
+// ============================================================
+// SHARED COMPONENT CLASSES (used in page HTML)
+// ============================================================
+.df-label {
+  font-family: var(--mono); font-size: .68rem; letter-spacing: .18em;
+  text-transform: uppercase; color: var(--muted); display: block;
+}
+.lede {
+  font-size: clamp(1.02rem, 2.4vw, 1.18rem);
+  line-height: 1.55; color: #2b3744; max-width: 60ch; margin: 1rem 0 0;
+}
+.accent { color: var(--signal); }
+
+// home: bio + portrait dashboard
+.dash {
+  display: grid; grid-template-columns: 1.55fr 1fr; gap: 1px;
+  background: var(--df-grid); border: 1px solid var(--df-grid);
+  margin-top: 2rem;
+}
+.dash__main, .dash__side { background: var(--paper); padding: clamp(1.3rem, 3vw, 2.1rem); }
+.dash__main p:first-of-type { margin-top: 0; }
+.bio-tag {
+  font-family: var(--mono); font-size: .82rem; color: var(--signal);
+  margin-top: 1.4rem; padding-top: 1.1rem; border-top: 1px dashed var(--df-grid);
+}
+.portrait-frame { border: 1px solid var(--df-grid); background: var(--df-lab); padding: 8px; }
+.portrait-frame img { width: 100%; aspect-ratio: 1/1; object-fit: cover; }
+@media (max-width: 800px) { .dash { grid-template-columns: 1fr; } }
+
+// fields chips
+.fields {
+  display: flex; flex-wrap: wrap; gap: .5rem;
+  margin-top: 2.8rem; padding-top: 1.8rem; border-top: 1px solid var(--df-grid);
+}
+.fields .df-label { width: 100%; margin-bottom: .2rem; }
+.chip {
+  font-family: var(--mono); font-size: .72rem; letter-spacing: .04em;
+  padding: .32rem .7rem; border: 1px solid var(--df-grid);
+  background: var(--paper); color: var(--df-ink);
+  display: inline-flex; align-items: center; gap: .45rem;
+}
+.chip::before { content: ""; width: 7px; height: 7px; background: var(--signal); display: inline-block; }
+
+// dynamic, linked category tags on the home (same look as the project category pills)
+.df-fields {
+  display: flex; flex-wrap: wrap; gap: .5rem;
+  margin-top: 2.8rem; padding-top: 1.8rem; border-top: 1px solid var(--df-grid);
+}
+.df-tag {
+  font-family: var(--mono); font-size: .66rem; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--muted); border: 1px solid var(--df-grid); background: var(--paper);
+  padding: .3rem .65rem; text-decoration: none; line-height: 1.2;
+  transition: border-color .15s ease, color .15s ease;
+}
+.df-tag:hover { border-color: var(--signal); color: var(--signal); }
+
+// ============================================================
+// TOPICS (cross-content tag) page
+// ============================================================
+.tag-active {
+  font-family: var(--mono); font-size: .8rem; color: var(--df-ink);
+  background: var(--df-grid-2); border: 1px solid var(--df-grid);
+  padding: .7rem 1rem; margin: 1.4rem 0;
+}
+.tag-active a { color: var(--signal); }
+.tag-cloud { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.6rem 0 2rem; }
+.tag-cloud__tag {
+  font-family: var(--mono); font-size: .68rem; letter-spacing: .06em; text-transform: uppercase;
+  color: var(--muted); border: 1px solid var(--df-grid); background: var(--paper);
+  padding: .3rem .65rem; text-decoration: none; display: inline-flex; gap: .4rem; align-items: center;
+  transition: border-color .15s, color .15s, background .15s;
+}
+.tag-cloud__tag:hover { border-color: var(--signal); color: var(--signal); }
+.tag-cloud__tag.is-active { background: var(--signal); border-color: var(--signal); color: #fff; }
+.tag-cloud__n { color: var(--muted); font-size: .85em; }
+.tag-cloud__tag:hover .tag-cloud__n, .tag-cloud__tag.is-active .tag-cloud__n { color: inherit; }
+
+.tag-items { border: 1px solid var(--df-grid); background: var(--paper); }
+.tag-item {
+  position: relative;
+  display: grid; grid-template-columns: 130px 1fr;
+  border-bottom: 1px solid var(--df-grid);
+  transition: background .15s ease;
+}
+.tag-item:last-child { border-bottom: 0; }
+.tag-item:hover { background: var(--df-grid-2); }
+.tag-item__meta { border-right: 1px solid var(--df-grid); padding: 1.1rem; }
+.tag-item__type {
+  font-family: var(--mono); font-size: .62rem; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--signal);
+}
+.tag-item__body { padding: 1.1rem 1.2rem; min-width: 0; }
+.tag-item__title {
+  display: block; font-family: var(--sans); font-weight: 600; font-size: 1.08rem;
+  color: var(--df-ink); text-decoration: none; line-height: 1.3;
+}
+.tag-item__title::after { content: ""; position: absolute; inset: 0; } // stretched row link
+.tag-item:hover .tag-item__title { color: var(--signal); }
+.tag-item__desc { font-size: .9rem; color: var(--muted); margin: .35rem 0 .55rem; line-height: 1.5; }
+.tag-item__tags { display: flex; flex-wrap: wrap; gap: .3rem; position: relative; z-index: 1; }
+.tag-item__tags a {
+  font-family: var(--mono); font-size: .58rem; letter-spacing: .06em; text-transform: uppercase;
+  color: var(--muted); border: 1px solid var(--df-grid); background: var(--df-lab);
+  padding: .12rem .4rem; text-decoration: none;
+}
+.tag-item__tags a:hover { border-color: var(--signal); color: var(--signal); }
+@media (max-width: 600px) {
+  .tag-item { grid-template-columns: 1fr; }
+  .tag-item__meta { border-right: 0; border-bottom: 1px solid var(--df-grid); padding-bottom: .55rem; }
+}
+
+// study-at-a-glance tiles
+.tiles {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px;
+  background: var(--df-grid); border: 1px solid var(--df-grid); margin: 1.8rem 0;
+}
+.tile { background: var(--paper); padding: 1.1rem 1.15rem; }
+.tile .df-label { margin-bottom: .4rem; }
+.tile .v { font-family: var(--mono); font-weight: 600; font-size: 1.6rem; line-height: 1; color: var(--df-ink); }
+.tile .v small { font-size: .8rem; color: var(--muted); font-weight: 500; }
+.tile .note { font-family: var(--mono); font-size: .62rem; color: var(--muted); margin-top: .4rem; }
+@media (max-width: 800px) { .tiles { grid-template-columns: repeat(2, 1fr); } }
+
+// callout (key finding)
+.callout-df {
+  border-left: 3px solid var(--signal); background: var(--df-lab);
+  padding: 1.05rem 1.2rem; margin: 1.5rem 0;
+}
+.callout-df .df-label { color: var(--signal); margin-bottom: .45rem; }
+.callout-df p { margin: 0; font-size: 1.06rem; font-weight: 500; line-height: 1.45; }
+
+// figures (DAG / forest)
+.df-fig { border: 1px solid var(--df-grid); background: var(--df-lab); padding: 1rem 1.1rem .8rem; margin: 1.6rem 0; }
+.df-fig figcaption, .df-fig .fig-cap {
+  font-family: var(--mono); font-size: .62rem; letter-spacing: .06em;
+  text-transform: uppercase; color: var(--muted); margin-top: .6rem;
+}
+.df-fig b { color: var(--signal); font-weight: 500; }
+
+// metadata side panels (project)
+.df-panel { border: 1px solid var(--df-grid); background: var(--paper); padding: 1rem 1.05rem; margin-bottom: 1px; }
+.df-panel h5 {
+  font-family: var(--mono); font-size: .66rem; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--muted); margin: 0 0 .65rem; padding-bottom: .5rem; border-bottom: 1px solid var(--df-grid);
+}
+.df-panel p { font-size: .9rem; margin: 0; color: #334155; line-height: 1.5; }
+.df-tags { display: flex; flex-wrap: wrap; gap: .4rem; }
+.df-tags span {
+  font-family: var(--mono); font-size: .66rem; letter-spacing: .03em;
+  padding: .26rem .55rem; border: 1px solid var(--df-grid); background: var(--df-lab); color: var(--df-ink);
+}
+
+// project two-column layout (main + right sidebar of panels)
+.proj-grid {
+  display: grid; grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 1px; background: var(--df-grid); border: 1px solid var(--df-grid);
+  margin-top: 1.8rem;
+}
+.proj-main { background: var(--paper); padding: clamp(1.3rem, 3vw, 2.2rem); min-width: 0; }
+.proj-main > :first-child, .proj-main h2:first-child { margin-top: 0; }
+.proj-aside { background: var(--df-lab); padding: clamp(1.2rem, 3vw, 1.5rem); }
+.proj-aside .df-panel { margin-bottom: 1rem; }
+.proj-aside .df-panel:last-child { margin-bottom: 0; }
+.proj-aside .df-panel h5 { margin-top: 0; }
+
+@media (max-width: 800px) { .proj-grid { grid-template-columns: 1fr; } }
+
+// research publication rows
+.pub-table { border: 1px solid var(--df-grid); background: var(--paper); margin: 1.4rem 0; }
+.pub { display: grid; grid-template-columns: 96px 1fr; border-bottom: 1px solid var(--df-grid); }
+.pub:last-child { border-bottom: 0; }
+.pub:hover { background: var(--df-grid-2); }
+.pub__year { border-right: 1px solid var(--df-grid); padding: 1.15rem 0 1.15rem 1.1rem;
+  font-family: var(--mono); font-weight: 600; font-size: 1.35rem; color: var(--df-ink); }
+.pub__body { padding: 1.05rem 1.2rem 1.1rem; min-width: 0; }
+.pub__meta { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin-bottom: .55rem; }
+.pub__venue {
+  display: inline-block; font-family: var(--mono); font-size: .6rem; letter-spacing: .12em;
+  text-transform: uppercase; color: #0f766e; border: 1px solid rgba(15,118,110,.35);
+  background: rgba(15,118,110,.06); padding: .18rem .5rem;
+}
+.pub__oa {
+  display: inline-flex; align-items: center; gap: .3em;
+  font-family: var(--mono); font-size: .6rem; letter-spacing: .12em; text-transform: uppercase;
+  color: #92400e; border: 1px solid rgba(146,64,14,.3); background: rgba(146,64,14,.06);
+  padding: .18rem .5rem;
+}
+.pub__oa iconify-icon { font-size: 1.15em; }
+.pub__title { font-family: var(--sans); font-weight: 600; font-size: 1.04rem; line-height: 1.32; margin: 0 0 .4rem; }
+.pub__cite { font-size: .9rem; color: var(--muted); margin: 0 0 .7rem; line-height: 1.5; }
+.pub__cite em { color: #475569; }
+.pub__links { display: flex; flex-wrap: wrap; gap: .4rem; }
+.pub__links a {
+  font-family: var(--mono); font-size: .68rem; letter-spacing: .04em; color: var(--df-ink);
+  border: 1px solid var(--df-grid); padding: .26rem .6rem; background: var(--df-lab);
+}
+.pub__links a::before { content: "↗ "; color: var(--signal); }
+.pub__links a:hover { border-color: var(--signal); color: var(--signal); text-decoration: none; background: #fff; }
+// per-publication tags — add/remove <span>s in research.qmd; same pill look as elsewhere
+.pub__tags { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .8rem; }
+.pub__tags span, .pub__tags a {
+  font-family: var(--mono); font-size: .6rem; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--muted); border: 1px solid var(--df-grid); background: var(--df-lab);
+  padding: .18rem .5rem; text-decoration: none;
+  transition: border-color .15s ease, color .15s ease;
+}
+.pub__tags a:hover { border-color: var(--signal); color: var(--signal); }
+@media (max-width: 560px) { .pub { grid-template-columns: 70px 1fr; } .pub__year { font-size: 1.1rem; } }
+
+main.content { padding-bottom: 5rem; }

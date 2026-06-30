@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <defs>
+    <marker id="ah-ink" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+      <path d="M0,0 L10,3.5 L0,7 z" fill="#12181f"/>
+    </marker>
+    <marker id="ah-orange" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+      <path d="M0,0 L10,3.5 L0,7 z" fill="#e06632"/>
+    </marker>
+  </defs>
+
+  <!-- C=(200,72) T=(88,228) Y=(312,228) -->
+  <!-- direction C→T: (-112,156) mag=192 norm=(-0.583,0.812) -->
+  <!-- C→T: start=(190,87) end=(99,214) -->
+  <line x1="190" y1="87" x2="99" y2="214"
+        stroke="#e06632" stroke-width="1.5" marker-end="url(#ah-orange)"/>
+  <!-- direction C→Y: (112,156) norm=(0.583,0.812) -->
+  <!-- C→Y: start=(210,87) end=(301,214) -->
+  <line x1="210" y1="87" x2="301" y2="214"
+        stroke="#e06632" stroke-width="1.5" marker-end="url(#ah-orange)"/>
+  <!-- T→Y horizontal: start=(108,228) end=(292,228) -->
+  <line x1="108" y1="228" x2="292" y2="228"
+        stroke="#12181f" stroke-width="1.5" marker-end="url(#ah-ink)"/>
+
+  <!-- labels: no boxes, large mono text -->
+  <text x="88"  y="228" text-anchor="middle" dominant-baseline="middle"
+        font-family="IBM Plex Mono,monospace" font-size="26" font-weight="600" fill="#12181f">T</text>
+  <text x="312" y="228" text-anchor="middle" dominant-baseline="middle"
+        font-family="IBM Plex Mono,monospace" font-size="26" font-weight="600" fill="#12181f">Y</text>
+  <text x="200" y="72"  text-anchor="middle" dominant-baseline="middle"
+        font-family="IBM Plex Mono,monospace" font-size="26" font-weight="600" fill="#e06632">C</text>
+</svg>

@@ -1,10 +1,11 @@
 ---
 title: "Photos"
-listing: 
-  contents: photos 
-  type: grid 
-  sort: "date desc" 
-  categories: false 
+description: "A gallery, in progress."
+listing:
+  contents: photos
+  type: grid
+  sort: "date desc"
+  categories: false
 ---
 
-I'm going to migrate some of my albums from my old website over to this one. 
+I'm going to migrate some of my albums from my old website over to this one.

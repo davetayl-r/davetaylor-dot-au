@@ -5,84 +5,99 @@ website:
   image: img/my_image.jpg
   favicon: img/favicon.gif
   open-graph: true
-  google-analytics: 
+  google-analytics:
     tracking-id: "G-KV4E3C6HT8"
     anonymize-ip: true
-  
-  # start of the navigation bar at the top of the website
+
+  # dark masthead (logo + tagline) rendered ABOVE the navbar via the announcement bar
+  announcement:
+    dismissable: false
+    position: above-navbar
+    content: |
+      <div class="df-masthead__inner"><a class="df-masthead__logo" href="/index.html" aria-label="Dave Taylor"><img src="/img/name_logo.png" alt="Dave Taylor"></a><span class="df-masthead__role">Applied economist &middot; evidence for social impact</span></div>
+
+  # navbar is the light second tier; logo lives in the masthead above
   navbar:
     pinned: true
-    logo: /img/name_logo.png
-    
-    # your sub-pages
+    background: light
+    title: false
     left:
       - text: "Home"
         href: index.qmd
       - text: "Projects"
         href: projects.qmd
       - text: "Research"
-        href: research.qmd  
+        href: research.qmd
       - text: "Posts"
         href: posts.qmd
       - text: "Photos"
         href: photos.qmd
       - text: "Films"
-        menu: 
-          - href: fuchsia-melancholy-road.qmd
+        href: fuchsia-melancholy-road.qmd
       - text: "CV"
         href: https://research.monash.edu/en/persons/david-taylor-3
-    
-    # Your social media handles
+        target: _blank
     right:
       - text: "{{< iconify fa6-brands bluesky size=1.1em title='Bluesky' >}}"
         href: https://bsky.app/profile/davetaylor.au
+        target: _blank
       - text: "{{< iconify fa6-brands x-twitter size=1.1em title='X' >}}"
         href: https://x.com/davetayl_r
+        target: _blank
       - text: "{{< iconify bi github size=1.1em title='GitHub' >}}"
         href: https://github.com/davetayl-r
+        target: _blank
       - text: "{{< iconify fa6-brands instagram size=1.1em title='Instagram' >}}"
         href: https://instagram.com/davetayl_r
+        target: _blank
       - text: "{{< iconify bi linkedin size=1.1em title='LinkedIn' >}}"
         href: https://www.linkedin.com/in/djataylor/
+        target: _blank
       - text: "{{< iconify bi envelope size=1.1em title='Email' >}}"
         href: "mailto:websitecontact@mail.davetaylor.au"
 
-  search: 
+  search:
     location: navbar
     type: textbox
-  page-footer: 
+
+  page-footer:
     left: |
-      <span class="faux-block">{{< fa brands creative-commons >}} 2023-25 Dave Taylor</span>
+      © 2023–26 Dave Taylor
     center: |
-      <span class="faux-block">[{{< fa brands orcid >}} <strong>ORCID</strong>](https://orcid.org/0000-0001-8801-7488)</span>
+      [ORCID 0000-0001-8801-7488](https://orcid.org/0000-0001-8801-7488)
     right: |
-      <span class="faux-block">Made with {{< fa brands r-project >}} and [Quarto](https://quarto.org/)</span>
-      <span class="faux-block">[View source at {{< fa brands square-github >}}](https://github.com/davetayl-r/davetaylor-dot-au)</span>
+      Made with R & Quarto · [source](https://github.com/davetayl-r/davetaylor-dot-au)
 
 project:
   type: website
   output-dir: docs
+  # render only the live site; CLAUDE.md (.md) and _design-lab/ (underscore-prefixed) are excluded
+  render:
+    - "**/*.qmd"
   resources:
     - CNAME
-  
-  preview: 
+    - img/name_logo.png
+    - projects/almp-nma/preview_image.svg
+    - projects/care-leaver-review/preview_image.svg
+    - projects/pyi-impact/preview_image.svg
+    - posts/where-can-we-remember-them/images/where_can_we_remember_them.jpeg
+
+  preview:
     port: 22222
     browser: true
     watch-inputs: true
     navigate: true
 
 execute:
-  freeze: true
+  freeze: auto
 
 format:
   html:
-    fontsize: 1.1em
-    theme: 
-      - pulse
-      - html/styles.scss
+    theme: html/styles.scss
     toc: false
-    code-link: true
     anchor-sections: true
-    fig-cap-location: margin
-    reference-location: margin
-    footnotes-hover: true
+    link-external-newwindow: true
+    include-in-header: html/header.html
+    include-after-body: html/site-tags.html
+    grid:
+      body-width: 1080px

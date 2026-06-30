@@ -6,6 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
+<meta name="description" content="Publications &amp; reports — generating and synthesising evidence on what works for vulnerable children, young people and families.">
 
 <title>Research</title>
 <style>
@@ -36,14 +37,11 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
-<script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-226bd0f977fa82dfae4534cac220d79a.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-ee831c81022eda74f53b1efc5d3f0fed.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-65f27d5217552ddd8f24ae9979ddde0c.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/quarto-contrib/fontawesome6-0.1.0/all.css" rel="stylesheet">
-<link href="site_libs/quarto-contrib/fontawesome6-0.1.0/latex-fontsize.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-4c80785f777cd3206a66d1032f331e88.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script src="site_libs/quarto-contrib/iconify-2.1.0/iconify-icon.min.js"></script>
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
@@ -74,20 +72,48 @@ ul.task-list li input[type="checkbox"] {
 <script>
 
   window.document.addEventListener("DOMContentLoaded", function (_event) {
-    const listingTargetEl = window.document.querySelector('#listing-listing .list');
+    const listingTargetEl = window.document.querySelector('#listing-pubs .list');
     if (!listingTargetEl) {
       // No listing discovered, do not attach.
       return; 
     }
 
     const options = {
-      valueNames: [{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-file-modified-sort'] }],
+      valueNames: ['listing-title','listing-date','listing-venue','listing-citation','listing-categories','listing-article','listing-supplementary','listing-github','listing-open_access','listing-report',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] }],
       
-      searchColumns: [],
+      searchColumns: ["listing-title","listing-date","listing-venue","listing-citation","listing-categories","listing-article","listing-supplementary","listing-github","listing-open_access","listing-report"],
     };
 
     window['quarto-listings'] = window['quarto-listings'] || {};
-    window['quarto-listings']['listing-listing'] = new List('listing-listing', options);
+    window['quarto-listings']['listing-pubs'] = new List('listing-pubs', options);
+
+    if (window['quarto-listing-loaded']) {
+      window['quarto-listing-loaded']();
+    }
+  });
+
+  window.addEventListener('hashchange',() => {
+    if (window['quarto-listing-loaded']) {
+      window['quarto-listing-loaded']();
+    }
+  })
+  
+
+  window.document.addEventListener("DOMContentLoaded", function (_event) {
+    const listingTargetEl = window.document.querySelector('#listing-reports .list');
+    if (!listingTargetEl) {
+      // No listing discovered, do not attach.
+      return; 
+    }
+
+    const options = {
+      valueNames: ['listing-title','listing-date','listing-venue','listing-citation','listing-categories','listing-report',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] }],
+      
+      searchColumns: ["listing-title","listing-date","listing-venue","listing-citation","listing-categories","listing-report"],
+    };
+
+    window['quarto-listings'] = window['quarto-listings'] || {};
+    window['quarto-listings']['listing-reports'] = new List('listing-reports', options);
 
     if (window['quarto-listing-loaded']) {
       window['quarto-listing-loaded']();
@@ -109,6 +135,9 @@ function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
 gtag('config', 'G-KV4E3C6HT8', { 'anonymize_ip': true});
 </script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
   <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
@@ -141,7 +170,7 @@ window.Quarto = {
 </script>
 
 <meta property="og:title" content="Research">
-<meta property="og:description" content="Dave Taylor | Applied economist, Bikepacker and Khachapuri fan">
+<meta property="og:description" content="Publications &amp; reports — generating and synthesising evidence on what works for vulnerable children, young people and families.">
 <meta property="og:image" content="img/my_image.jpg">
 </head>
 
@@ -149,13 +178,13 @@ window.Quarto = {
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
+    <div id="quarto-announcement" data-announcement-id="acf4a9302ff2bca88fc27a2e8c9921a1" class="alert alert-primary hidden"><div class="quarto-announcement-content">
+<div class="df-masthead__inner">
+<a class="df-masthead__logo" href="./index.html" aria-label="Dave Taylor"><img src="./img/name_logo.png" alt="Dave Taylor"></a><span class="df-masthead__role">Applied economist · evidence for social impact</span>
+</div>
+</div></div>
     <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
       <div class="navbar-container container-fluid">
-      <div class="navbar-brand-container mx-auto">
-    <a href="./index.html" class="navbar-brand navbar-brand-logo">
-    <img src="./img/name_logo.png" alt="" class="navbar-logo">
-    </a>
-  </div>
             <div id="quarto-search" class="" title="Search"></div>
           <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
@@ -182,41 +211,34 @@ window.Quarto = {
     <a class="nav-link" href="./photos.html"> 
 <span class="menu-text">Photos</span></a>
   </li>  
-  <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-films" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Films</span>
-    </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-films">    
-        <li>
-    <a class="dropdown-item" href="./fuchsia-melancholy-road.html">
- <span class="dropdown-text">Fuchsia — Melancholy Road</span></a>
-  </li>  
-    </ul>
-  </li>
   <li class="nav-item">
-    <a class="nav-link" href="https://research.monash.edu/en/persons/david-taylor-3"> 
+    <a class="nav-link" href="./fuchsia-melancholy-road.html"> 
+<span class="menu-text">Films</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://research.monash.edu/en/persons/david-taylor-3" target="_blank"> 
 <span class="menu-text">CV</span></a>
   </li>  
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item">
-    <a class="nav-link" href="https://bsky.app/profile/davetaylor.au"> 
+    <a class="nav-link" href="https://bsky.app/profile/davetaylor.au" target="_blank"> 
 <span class="menu-text"><iconify-icon role="img" inline="" icon="fa6-brands:bluesky" style="font-size: 1.1em;" aria-label="Icon bluesky from fa6-brands Iconify.design set." title="Bluesky"></iconify-icon></span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="https://x.com/davetayl_r"> 
+    <a class="nav-link" href="https://x.com/davetayl_r" target="_blank"> 
 <span class="menu-text"><iconify-icon role="img" inline="" icon="fa6-brands:x-twitter" style="font-size: 1.1em;" aria-label="Icon x-twitter from fa6-brands Iconify.design set." title="X"></iconify-icon></span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="https://github.com/davetayl-r"> 
+    <a class="nav-link" href="https://github.com/davetayl-r" target="_blank"> 
 <span class="menu-text"><iconify-icon role="img" inline="" icon="bi:github" style="font-size: 1.1em;" aria-label="Icon github from bi Iconify.design set." title="GitHub"></iconify-icon></span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="https://instagram.com/davetayl_r"> 
+    <a class="nav-link" href="https://instagram.com/davetayl_r" target="_blank"> 
 <span class="menu-text"><iconify-icon role="img" inline="" icon="fa6-brands:instagram" style="font-size: 1.1em;" aria-label="Icon instagram from fa6-brands Iconify.design set." title="Instagram"></iconify-icon></span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="https://www.linkedin.com/in/djataylor/"> 
+    <a class="nav-link" href="https://www.linkedin.com/in/djataylor/" target="_blank"> 
 <span class="menu-text"><iconify-icon role="img" inline="" icon="bi:linkedin" style="font-size: 1.1em;" aria-label="Icon linkedin from bi Iconify.design set." title="LinkedIn"></iconify-icon></span></a>
   </li>  
   <li class="nav-item">
@@ -243,6 +265,11 @@ window.Quarto = {
 <h1 class="title">Research</h1>
 </div>
 
+<div>
+  <div class="description">
+    Publications &amp; reports — generating and synthesising evidence on what works for vulnerable children, young people and families.
+  </div>
+</div>
 
 
 <div class="quarto-title-meta">
@@ -257,44 +284,288 @@ window.Quarto = {
 </header>
 
 
-<p>My research spans public policy, social welfare and evidence-informed practice. My work tends to generate and/or synthesise evidence on the effectiveness, implementation and economic impact of interventions to complex interventions that aim to improve human capital outcomes for vulnerable children, young people and families.</p>
+<p>My research spans public policy, social welfare and evidence-informed practice — generating and synthesising evidence on the effectiveness, implementation and economic impact of complex interventions for vulnerable children, young people and families.</p>
 <section id="journal-articles" class="level2">
-<h2 class="anchored" data-anchor-id="journal-articles">Journal articles</h2>
-<p>Taylor, D., Vecchio, S., Baidawi, S., &amp; Shlonsky, A. (2026). Housing and Support Interventions for Homeless Youth in High-Income Countries: A Systematic Review. Research on Social Work Practice, 10497315251415139. <a href="https://doi.org/10.1177/10497315251415139" class="uri">https://doi.org/10.1177/10497315251415139</a></p>
-<p><a href="https://journals.sagepub.com/doi/full/10.1177/10497315251415139">Article</a> | <a href="https://davetayl-r.github.io/youth-homelessness-review/youth-homelessness-review-supplementary-material.html">Supplementary material</a> | <a href="https://github.com/davetayl-r/youth-homelessness-review">Github Repository</a></p>
-<p>Taylor, D., Roberts, J., Rose, V., Gyani, A., &amp; Shlonsky, A. (2025). Examining the impact of an accommodation and support intervention in reducing homelessness amongst care leavers in Australia: A hybrid type-1 implementation-effectiveness study using propensity score methods. Children and Youth Services Review, 179, 108597. <a href="https://doi.org/10.1016/j.childyouth.2025.108597" class="uri">https://doi.org/10.1016/j.childyouth.2025.108597</a></p>
-<p><a href="https://www.sciencedirect.com/science/article/pii/S0190740925004803?via%3Dihub">Article</a> | <a href="https://davetayl-r.github.io/pyi-impact-study/pyi-impact-study-supplementary-material.html">Supplementary material</a> | <a href="https://github.com/davetayl-r/pyi-impact-study">Github Repository</a> | <a href="http://www.doi.org/10.13140/RG.2.2.18377.66404">Technical Report</a></p>
-<p>Taylor, D., Albers, B., Mann, G., Lewis, J., Taylor, R., Mendes, P., Macdonald, G., &amp; Shlonsky, A. (2024). Systematic Review and Meta-Analysis of Policies and Interventions that Improve Health, Psychosocial, and Economic Outcomes for Young People Leaving the Out-of-Home Care System. Trauma, Violence, &amp; Abuse, 25(5), 3534–3554. <a href="https://doi.org/10.1177/15248380241253041" class="uri">https://doi.org/10.1177/15248380241253041</a></p>
-<p><a href="https://journals.sagepub.com/doi/10.1177/15248380241253041">Article</a> | <a href="https://davetayl-r.github.io/care-leaver-review/care-leaver-review-supplementary-material.html">Supplementary material</a> | <a href="https://github.com/davetayl-r/care-leaver-review">Github Repository</a> | <a href="http://www.doi.org/10.13140/RG.2.2.24525.56809">Technical Report</a></p>
-<p>Finch, M., Featherston, R., Chakraborty, S., Bjørndal, L., Mildon, R., Albers, B., Fiennes, C., Taylor, D. J. A., Schachtman, R., Yang, T., &amp; Shlonsky, A. (2023). Interventions that Address Institutional Child Maltreatment: An Evidence and Gap Map. Research on Social Work Practice, 33(4), 437–459. <a href="https://doi.org/10.1177/10497315221115867" class="uri">https://doi.org/10.1177/10497315221115867</a></p>
-<p>Finch, M., Featherston, R., Chakraborty, S., Bjørndal, L., Mildon, R., Albers, B., Fiennes, C., Taylor, D. J. A., Schachtman, R., Yang, T., &amp; Shlonsky, A. (2021). Interventions that address institutional child maltreatment: An evidence and gap map. Campbell Systematic Reviews, 17(1), e1139. <a href="https://doi.org/10.1002/cl2.1139" class="uri">https://doi.org/10.1002/cl2.1139</a></p>
-<p>Taylor, D., Shlonsky, A., Albers, B., Chakraborty, S., Lewis, J., Mendes, P., Macdonald, G., &amp; Williams, K. (2021). Protocol for a systematic review of policies, programs or interventions designed to improve health and wellbeing of young people leaving the out-of-home care system. Systematic Reviews, 10(1), 1–9. <a href="https://doi.org/10.1186/s13643-021-01792-5" class="uri">https://doi.org/10.1186/s13643-021-01792-5</a></p>
-<p>Cometto, G., Ford, N., Pfaffman-Zambruni, J., Akl, E. A., Lehmann, U., McPake, B., Ballard, M., Kok, M., Najafizada, M., Olaniran, A., Ajuebor, O., Perry, H. B., Scott, K., Albers, B., Shlonsky, A., &amp; Taylor, D. (2018). Health policy and system support to optimise community health worker programmes: An abridged WHO guideline. The Lancet Global Health, 6(12), e1397–e1404. <a href="https://doi.org/10.1016/S2214-109X(18)30482-0" class="uri">https://doi.org/10.1016/S2214-109X(18)30482-0</a></p>
-</section>
-<section id="selected-technical-reports" class="level2">
-<h2 class="anchored" data-anchor-id="selected-technical-reports">Selected technical reports</h2>
-<p>Taylor, D., Featherston, R., Ott, E., Rowland, J., Newton, B., &amp; Shlonsky, A. (2023). A network meta-analysis of employment and skills programmes and interventions designed to assist young people to enter the labour market in high income countries. Youth Futures Foundation. <a href="https://www.doi.org/10.13140/RG.2.2.32461.82406" class="uri">https://www.doi.org/10.13140/RG.2.2.32461.82406</a></p>
-<p>Taylor, D., Roberts, J., Rose, V., Ng, J., Chakraborty, S., Gyani, A., Harrigan, S., &amp; Shlonsky, A. (2020). Evaluation of the Homeless Youth Assistance Program: Final Report. Centre for Evidence and Implementation. <a href="http://www.doi.org/10.13140/RG.2.2.32327.82081" class="uri">http://www.doi.org/10.13140/RG.2.2.32327.82081</a></p>
-
-
-
-</section>
-
-<div class="quarto-listing quarto-listing-container-grid" id="listing-listing">
-<div class="list grid quarto-listing-cols-3">
-
+<h2 data-anchor-id="journal-articles">Journal articles</h2>
+<div id="listing-pubs" class="quarto-listing quarto-listing-container-custom">
+<div class="pub-table">
+<div class="pub">
+<div class="pub__year">
+2026
+</div>
+<div class="pub__body">
+<div class="pub__meta">
+<span class="pub__venue">Research on Social Work Practice</span><span class="pub__oa"><iconify-icon icon="academicons:open-access" aria-label="Open Access" title="Open Access"></iconify-icon> Open Access</span>
+</div>
+<p class="pub__title">
+Housing and Support Interventions for Homeless Youth in High-Income Countries: A Systematic Review
+</p>
+<p class="pub__cite">
+Taylor, D., Vecchio, S., Baidawi, S., &amp; Shlonsky, A. Research on Social Work Practice. 10497315251415139.
+</p>
+<div class="pub__links">
+<p><a href="https://journals.sagepub.com/doi/full/10.1177/10497315251415139">Article</a> <a href="https://davetayl-r.github.io/youth-homelessness-review/youth-homelessness-review-supplementary-material.html">Supplementary</a> <a href="https://github.com/davetayl-r/youth-homelessness-review">GitHub</a></p>
+</div>
+<div class="pub__tags">
+<a class="pub__tag" href="tags.html#tag=Youth Homelessness">Youth Homelessness</a><a class="pub__tag" href="tags.html#tag=Systematic Review">Systematic Review</a><a class="pub__tag" href="tags.html#tag=Housing">Housing</a><a class="pub__tag" href="tags.html#tag=Evidence Synthesis">Evidence Synthesis</a>
+</div>
+</div>
+</div>
+<div class="pub">
+<div class="pub__year">
+2025
+</div>
+<div class="pub__body">
+<div class="pub__meta">
+<span class="pub__venue">Children and Youth Services Review</span><span class="pub__oa"><iconify-icon icon="academicons:open-access" aria-label="Open Access" title="Open Access"></iconify-icon> Open Access</span>
+</div>
+<p class="pub__title">
+Examining the impact of an accommodation and support intervention in reducing homelessness amongst care leavers in Australia
+</p>
+<p class="pub__cite">
+Taylor, D., Roberts, J., Rose, V., Gyani, A., &amp; Shlonsky, A. A hybrid type-1 implementation-effectiveness study using propensity score methods. Children and Youth Services Review, 179, 108597.
+</p>
+<div class="pub__links">
+<p><a href="https://www.sciencedirect.com/science/article/pii/S0190740925004803?via%3Dihub">Article</a> <a href="https://davetayl-r.github.io/pyi-impact-study/pyi-impact-study-supplementary-material.html">Supplementary</a> <a href="https://github.com/davetayl-r/pyi-impact-study">GitHub</a> <a href="http://www.doi.org/10.13140/RG.2.2.18377.66404">Report</a></p>
+</div>
+<div class="pub__tags">
+<a class="pub__tag" href="tags.html#tag=Care Leavers">Care Leavers</a><a class="pub__tag" href="tags.html#tag=Impact Evaluation">Impact Evaluation</a><a class="pub__tag" href="tags.html#tag=Propensity Score Methods">Propensity Score Methods</a><a class="pub__tag" href="tags.html#tag=Applied Causal Inference">Applied Causal Inference</a><a class="pub__tag" href="tags.html#tag=Implementation Science">Implementation Science</a>
+</div>
+</div>
+</div>
+<div class="pub">
+<div class="pub__year">
+2024
+</div>
+<div class="pub__body">
+<div class="pub__meta">
+<span class="pub__venue">Trauma, Violence, &amp; Abuse</span><span class="pub__oa"><iconify-icon icon="academicons:open-access" aria-label="Open Access" title="Open Access"></iconify-icon> Open Access</span>
+</div>
+<p class="pub__title">
+Systematic Review and Meta-Analysis of Policies and Interventions that Improve Health, Psychosocial, and Economic Outcomes for Young People Leaving the Out-of-Home Care System
+</p>
+<p class="pub__cite">
+Taylor, D., Albers, B., Mann, G., Lewis, J., Taylor, R., Mendes, P., Macdonald, G., &amp; Shlonsky, A. Trauma, Violence, &amp; Abuse, 25(5), 3534–3554.
+</p>
+<div class="pub__links">
+<p><a href="https://journals.sagepub.com/doi/10.1177/15248380241253041">Article</a> <a href="https://davetayl-r.github.io/care-leaver-review/care-leaver-review-supplementary-material.html">Supplementary</a> <a href="https://github.com/davetayl-r/care-leaver-review">GitHub</a> <a href="http://www.doi.org/10.13140/RG.2.2.24525.56809">Report</a></p>
+</div>
+<div class="pub__tags">
+<a class="pub__tag" href="tags.html#tag=Care Leavers">Care Leavers</a><a class="pub__tag" href="tags.html#tag=Systematic Review">Systematic Review</a><a class="pub__tag" href="tags.html#tag=Meta-Analysis">Meta-Analysis</a><a class="pub__tag" href="tags.html#tag=Evidence Synthesis">Evidence Synthesis</a>
+</div>
+</div>
+</div>
+<div class="pub">
+<div class="pub__year">
+2023
+</div>
+<div class="pub__body">
+<div class="pub__meta">
+<span class="pub__venue">Research on Social Work Practice</span>
+</div>
+<p class="pub__title">
+Interventions that Address Institutional Child Maltreatment: An Evidence and Gap Map
+</p>
+<p class="pub__cite">
+Finch, M., Featherston, R., Chakraborty, S., Bjørndal, L., Mildon, R., Albers, B., Fiennes, C., Taylor, D. J. A., Schachtman, R., Yang, T., &amp; Shlonsky, A. Research on Social Work Practice, 33(4), 437–459.
+</p>
+<div class="pub__links">
+<p><a href="https://doi.org/10.1177/10497315221115867">Article</a></p>
+</div>
+<div class="pub__tags">
+<a class="pub__tag" href="tags.html#tag=Child Maltreatment">Child Maltreatment</a><a class="pub__tag" href="tags.html#tag=Evidence %26 Gap Map">Evidence &amp; Gap Map</a><a class="pub__tag" href="tags.html#tag=Evidence Synthesis">Evidence Synthesis</a>
+</div>
+</div>
+</div>
+<div class="pub">
+<div class="pub__year">
+2021
+</div>
+<div class="pub__body">
+<div class="pub__meta">
+<span class="pub__venue">Campbell Systematic Reviews</span><span class="pub__oa"><iconify-icon icon="academicons:open-access" aria-label="Open Access" title="Open Access"></iconify-icon> Open Access</span>
+</div>
+<p class="pub__title">
+Interventions that address institutional child maltreatment: An evidence and gap map
+</p>
+<p class="pub__cite">
+Finch, M., Featherston, R., Chakraborty, S., Bjørndal, L., Mildon, R., Albers, B., Fiennes, C., Taylor, D. J. A., Schachtman, R., Yang, T., &amp; Shlonsky, A. Campbell Systematic Reviews, 17(1), e1139.
+</p>
+<div class="pub__links">
+<p><a href="https://doi.org/10.1002/cl2.1139">Article</a></p>
+</div>
+<div class="pub__tags">
+<a class="pub__tag" href="tags.html#tag=Child Maltreatment">Child Maltreatment</a><a class="pub__tag" href="tags.html#tag=Evidence %26 Gap Map">Evidence &amp; Gap Map</a><a class="pub__tag" href="tags.html#tag=Evidence Synthesis">Evidence Synthesis</a>
+</div>
+</div>
+</div>
+<div class="pub">
+<div class="pub__year">
+2021
+</div>
+<div class="pub__body">
+<div class="pub__meta">
+<span class="pub__venue">Systematic Reviews</span><span class="pub__oa"><iconify-icon icon="academicons:open-access" aria-label="Open Access" title="Open Access"></iconify-icon> Open Access</span>
+</div>
+<p class="pub__title">
+Protocol for a systematic review of policies, programs or interventions designed to improve health and wellbeing of young people leaving the out-of-home care system
+</p>
+<p class="pub__cite">
+Taylor, D., Shlonsky, A., Albers, B., Chakraborty, S., Lewis, J., Mendes, P., Macdonald, G., &amp; Williams, K. Systematic Reviews, 10(1), 1–9.
+</p>
+<div class="pub__links">
+<p><a href="https://doi.org/10.1186/s13643-021-01792-5">Article</a></p>
+</div>
+<div class="pub__tags">
+<a class="pub__tag" href="tags.html#tag=Care Leavers">Care Leavers</a><a class="pub__tag" href="tags.html#tag=Systematic Review">Systematic Review</a><a class="pub__tag" href="tags.html#tag=Protocol">Protocol</a><a class="pub__tag" href="tags.html#tag=Evidence Synthesis">Evidence Synthesis</a>
+</div>
+</div>
+</div>
+<div class="pub">
+<div class="pub__year">
+2018
+</div>
+<div class="pub__body">
+<div class="pub__meta">
+<span class="pub__venue">The Lancet Global Health</span><span class="pub__oa"><iconify-icon icon="academicons:open-access" aria-label="Open Access" title="Open Access"></iconify-icon> Open Access</span>
+</div>
+<p class="pub__title">
+Health policy and system support to optimise community health worker programmes: An abridged WHO guideline
+</p>
+<p class="pub__cite">
+Cometto, G., Ford, N., Pfaffman-Zambruni, J., Akl, E. A., Lehmann, U., McPake, B., Ballard, M., Kok, M., Najafizada, M., Olaniran, A., Ajuebor, O., Perry, H. B., Scott, K., Albers, B., Shlonsky, A., &amp; Taylor, D. The Lancet Global Health, 6(12), e1397–e1404.
+</p>
+<div class="pub__links">
+<p><a href="https://doi.org/10.1016/S2214-109X(18)30482-0">Article</a></p>
+</div>
+<div class="pub__tags">
+<a class="pub__tag" href="tags.html#tag=Global Health">Global Health</a><a class="pub__tag" href="tags.html#tag=Community Health Workers">Community Health Workers</a><a class="pub__tag" href="tags.html#tag=World Health Organisation">World Health Organisation</a><a class="pub__tag" href="tags.html#tag=Guideline">Guideline</a><a class="pub__tag" href="tags.html#tag=Evidence Synthesis">Evidence Synthesis</a>
+</div>
+</div>
+</div>
 </div>
 <div class="listing-no-matching d-none">No matching items</div>
-</div></main> <!-- /main -->
+</div>
+</section>
+<section id="selected-technical-reports" class="level2">
+<h2 data-anchor-id="selected-technical-reports">Selected technical reports</h2>
+<div id="listing-reports" class="quarto-listing quarto-listing-container-custom">
+<div class="pub-table">
+<div class="pub">
+<div class="pub__year">
+2023
+</div>
+<div class="pub__body">
+<div class="pub__meta">
+<span class="pub__venue">Youth Futures Foundation</span>
+</div>
+<p class="pub__title">
+A network meta-analysis of employment and skills programmes and interventions designed to assist young people to enter the labour market in high income countries
+</p>
+<p class="pub__cite">
+Taylor, D., Featherston, R., Ott, E., Rowland, J., Newton, B., &amp; Shlonsky, A. Youth Futures Foundation.
+</p>
+<div class="pub__links">
+<p><a href="https://www.doi.org/10.13140/RG.2.2.32461.82406">Report</a></p>
+</div>
+<div class="pub__tags">
+<a class="pub__tag" href="tags.html#tag=Youth Employment">Youth Employment</a><a class="pub__tag" href="tags.html#tag=Network Meta-Analysis">Network Meta-Analysis</a><a class="pub__tag" href="tags.html#tag=Evidence Synthesis">Evidence Synthesis</a>
+</div>
+</div>
+</div>
+<div class="pub">
+<div class="pub__year">
+2020
+</div>
+<div class="pub__body">
+<div class="pub__meta">
+<span class="pub__venue">Centre for Evidence and Implementation</span>
+</div>
+<p class="pub__title">
+Evaluation of the Homeless Youth Assistance Program: Final Report
+</p>
+<p class="pub__cite">
+Taylor, D., Roberts, J., Rose, V., Ng, J., Chakraborty, S., Gyani, A., Harrigan, S., &amp; Shlonsky, A. Centre for Evidence and Implementation.
+</p>
+<div class="pub__links">
+<p><a href="http://www.doi.org/10.13140/RG.2.2.32327.82081">Report</a></p>
+</div>
+<div class="pub__tags">
+<a class="pub__tag" href="tags.html#tag=Youth Homelessness">Youth Homelessness</a><a class="pub__tag" href="tags.html#tag=Impact Evaluation">Impact Evaluation</a><a class="pub__tag" href="tags.html#tag=Implementation Science">Implementation Science</a>
+</div>
+</div>
+</div>
+</div>
+<div class="listing-no-matching d-none">No matching items</div>
+</div>
+
+
+
+</section>
+
+</main> <!-- /main -->
+<!-- Cross-content tag system: (1) point Quarto's category pills at the Topics page;
+     (2) filter the Topics page by the #tag= hash. Loaded site-wide via include-after-body. -->
+<script>
+(function () {
+  function rewriteCats() {
+    document.querySelectorAll(".quarto-category").forEach(function (el) {
+      var a = el.tagName === "A" ? el : el.querySelector("a");
+      var label = (a || el).textContent.trim();
+      if (!label) return;
+      var href = "tags.html#tag=" + encodeURIComponent(label);
+      if (a) { a.setAttribute("href", href); }
+      else {
+        var link = document.createElement("a");
+        link.href = href; link.textContent = label;
+        el.textContent = ""; el.appendChild(link);
+      }
+    });
+  }
+  function applyFilter() {
+    var wrap = document.querySelector(".tag-items");
+    if (!wrap) return;
+    var m = location.hash.match(/tag=(.+)$/);
+    var tag = m ? decodeURIComponent(m[1].replace(/\+/g, " ")) : null;
+    var items = wrap.querySelectorAll(".tag-item");
+    var heading = document.getElementById("tag-active");
+    var clouds = document.querySelectorAll(".tag-cloud__tag");
+    if (tag) {
+      var tl = tag.toLowerCase(), n = 0;
+      items.forEach(function (it) {
+        var tags = (it.getAttribute("data-tags") || "").toLowerCase().split("|");
+        var show = tags.indexOf(tl) !== -1;
+        it.style.display = show ? "" : "none";
+        if (show) n++;
+      });
+      if (heading) {
+        // build with DOM APIs so `tag` (from the URL hash) is text, never HTML — avoids DOM XSS
+        heading.textContent = n + " item" + (n === 1 ? "" : "s") + " tagged “";
+        var strong = document.createElement("strong");
+        strong.textContent = tag;
+        var clear = document.createElement("a");
+        clear.href = "tags.html";
+        clear.textContent = "show all";
+        heading.appendChild(strong);
+        heading.appendChild(document.createTextNode("” · "));
+        heading.appendChild(clear);
+        heading.style.display = "";
+      }
+      clouds.forEach(function (a) { a.classList.toggle("is-active", (a.getAttribute("data-tag") || "").toLowerCase() === tl); });
+    } else {
+      items.forEach(function (it) { it.style.display = ""; });
+      if (heading) heading.style.display = "none";
+      clouds.forEach(function (a) { a.classList.remove("is-active"); });
+    }
+  }
+  function init() { rewriteCats(); applyFilter(); }
+  if (document.readyState !== "loading") init();
+  else document.addEventListener("DOMContentLoaded", init);
+  window.addEventListener("hashchange", applyFilter);
+})();
+</script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
-    const icon = "";
-    const anchorJS = new window.AnchorJS();
-    anchorJS.options = {
-      placement: 'right',
-      icon: icon
-    };
-    anchorJS.add('.anchored');
     const isCodeAnnotation = (el) => {
       for (const clz of el.classList) {
         if (clz.startsWith('code-annotation-')) {                     
@@ -372,6 +643,11 @@ window.Quarto = {
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
         }
       }
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
@@ -689,13 +965,13 @@ window.Quarto = {
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p><span class="faux-block"><i class="fa-brands fa-creative-commons" aria-label="creative-commons"></i> 2023-25 Dave Taylor</span></p>
+<p>© 2023–25 Dave Taylor</p>
 </div>   
     <div class="nav-footer-center">
-<p><span class="faux-block"><a href="https://orcid.org/0000-0001-8801-7488"><i class="fa-brands fa-orcid" aria-label="orcid"></i> <strong>ORCID</strong></a></span></p>
+<p><a href="https://orcid.org/0000-0001-8801-7488">ORCID 0000-0001-8801-7488</a></p>
 </div>
     <div class="nav-footer-right">
-<p><span class="faux-block">Made with <i class="fa-brands fa-r-project" aria-label="r-project"></i> and <a href="https://quarto.org/">Quarto</a></span> <span class="faux-block"><a href="https://github.com/davetayl-r/davetaylor-dot-au">View source at <i class="fa-brands fa-square-github" aria-label="square-github"></i></a></span></p>
+<p>Made with R &amp; Quarto · <a href="https://github.com/davetayl-r/davetaylor-dot-au">source</a></p>
 </div>
   </div>
 </footer>

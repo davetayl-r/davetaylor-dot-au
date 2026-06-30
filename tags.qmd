@@ -1,0 +1,19 @@
+---
+title: "Topics"
+description: "Browse everything by tag — projects, publications and posts in one place."
+anchor-sections: false
+listing:
+  id: alltags
+  contents:
+    - projects
+    - posts
+    - data/publications.yml
+    - data/reports.yml
+  template: html/df-all.ejs
+  sort: "date desc"
+---
+
+Everything I've worked on, grouped by topic. Pick a tag to filter — or follow any tag from elsewhere on the site to land here.
+
+::: {#alltags}
+:::

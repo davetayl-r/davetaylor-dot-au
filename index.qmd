@@ -1,16 +1,39 @@
 ---
-title: "Dave Taylor"
-about:
-  template: jolla
-  id: about-block
-  image: "img/my_image.jpg"
+pagetitle: "Dave Taylor"
+description: "Applied economist working on evidence for social imapact"
+anchor-sections: false
+listing:
+  id: fields
+  contents: projects
+  template: html/df-fields.ejs
+  categories: false
 ---
 
-::: {#about-block}
+# Hi, I'm [Dave.]{.accent}
+
+::: {.lede}
+An applied economist working to help policymakers make better, evidence-informed decisions in social welfare and human services.
 :::
 
-# Hi, I'm Dave
+::: {.dash}
+::: {.dash__main}
+[About]{.df-label}
 
-I'm a Research Fellow with the [Data Matters](https://www.monash.edu/medicine/spahc/socialwork/datamatters) group at Monash University. 
+I'm a Research Fellow with the [Data Matters](https://www.monash.edu/medicine/spahc/socialwork/datamatters) group at Monash University. My applied research seeks to help policymakers make better, evidence-informed decisions in social welfare and human services.
 
-My applied research seeks to help policymakers make better, evidence-informed decisions in social welfare and human services. Applying causal inference and meta-analytic methods, I'm interested in generating and synthesising evidence on the effectiveness, implementation, and economic impact of complex interventions that aim to improve human capital outcomes for vulnerable children and families.
+Applying causal inference and meta-analytic methods, I'm interested in generating and synthesising evidence on the effectiveness, implementation, and economic impact of complex interventions that aim to improve human capital outcomes for vulnerable children and families.
+
+::: {.bio-tag}
+Applied economist. Bikepacker. Khachapuri fan.
+:::
+:::
+
+::: {.dash__side}
+::: {.portrait-frame}
+![](img/my_image.jpg){fig-alt="Dave Taylor"}
+:::
+:::
+:::
+
+::: {#fields}
+:::

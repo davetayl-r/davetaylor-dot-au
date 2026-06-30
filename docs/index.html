@@ -6,6 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
+<meta name="description" content="Applied economist working on evidence for social imapact">
 
 <title>Dave Taylor</title>
 <style>
@@ -30,17 +31,17 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
 <link href="./img/favicon.gif" rel="icon" type="image/gif">
+<script src="site_libs/quarto-listing/list.min.js"></script>
+<script src="site_libs/quarto-listing/quarto-listing.js"></script>
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-226bd0f977fa82dfae4534cac220d79a.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-ee831c81022eda74f53b1efc5d3f0fed.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-65f27d5217552ddd8f24ae9979ddde0c.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/quarto-contrib/fontawesome6-0.1.0/all.css" rel="stylesheet">
-<link href="site_libs/quarto-contrib/fontawesome6-0.1.0/latex-fontsize.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-4c80785f777cd3206a66d1032f331e88.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script src="site_libs/quarto-contrib/iconify-2.1.0/iconify-icon.min.js"></script>
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
@@ -68,6 +69,35 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script>
+<script>
+
+  window.document.addEventListener("DOMContentLoaded", function (_event) {
+    const listingTargetEl = window.document.querySelector('#listing-fields .list');
+    if (!listingTargetEl) {
+      // No listing discovered, do not attach.
+      return; 
+    }
+
+    const options = {
+      valueNames: ['listing-website','listing-project','listing-execute','listing-format','listing-language','listing-freeze','listing-title','listing-description','listing-image','listing-categories','listing-anchor-sections','listing-path','listing-outputHref','listing-author','listing-filename','listing-file-modified','listing-reading-time','listing-word-count',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-file-modified-sort'] },{ data: ['listing-reading-time-sort'] },{ data: ['listing-word-count-sort'] }],
+      
+      searchColumns: ["listing-website","listing-project","listing-execute","listing-format","listing-language","listing-freeze","listing-title","listing-description","listing-image","listing-categories","listing-anchor-sections","listing-path","listing-outputHref","listing-author","listing-filename","listing-file-modified","listing-reading-time","listing-word-count"],
+    };
+
+    window['quarto-listings'] = window['quarto-listings'] || {};
+    window['quarto-listings']['listing-fields'] = new List('listing-fields', options);
+
+    if (window['quarto-listing-loaded']) {
+      window['quarto-listing-loaded']();
+    }
+  });
+
+  window.addEventListener('hashchange',() => {
+    if (window['quarto-listing-loaded']) {
+      window['quarto-listing-loaded']();
+    }
+  })
+  </script>
 <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-KV4E3C6HT8"></script>
 
 <script type="text/javascript">
@@ -77,24 +107,57 @@ function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
 gtag('config', 'G-KV4E3C6HT8', { 'anonymize_ip': true});
 </script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 <meta property="og:title" content="Dave Taylor">
-<meta property="og:description" content="Dave Taylor | Applied economist, Bikepacker and Khachapuri fan">
+<meta property="og:description" content="Applied economist working on evidence for social imapact">
 <meta property="og:image" content="img/my_image.jpg">
+<meta property="og:image:alt" content="Dave Taylor">
 </head>
 
 <body class="nav-fixed fullcontent quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
+    <div id="quarto-announcement" data-announcement-id="acf4a9302ff2bca88fc27a2e8c9921a1" class="alert alert-primary hidden"><div class="quarto-announcement-content">
+<div class="df-masthead__inner">
+<a class="df-masthead__logo" href="./index.html" aria-label="Dave Taylor"><img src="./img/name_logo.png" alt="Dave Taylor"></a><span class="df-masthead__role">Applied economist · evidence for social impact</span>
+</div>
+</div></div>
     <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
       <div class="navbar-container container-fluid">
-      <div class="navbar-brand-container mx-auto">
-    <a href="./index.html" class="navbar-brand navbar-brand-logo">
-    <img src="./img/name_logo.png" alt="" class="navbar-logo">
-    </a>
-  </div>
             <div id="quarto-search" class="" title="Search"></div>
           <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
@@ -121,41 +184,34 @@ gtag('config', 'G-KV4E3C6HT8', { 'anonymize_ip': true});
     <a class="nav-link" href="./photos.html"> 
 <span class="menu-text">Photos</span></a>
   </li>  
-  <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-films" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Films</span>
-    </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-films">    
-        <li>
-    <a class="dropdown-item" href="./fuchsia-melancholy-road.html">
- <span class="dropdown-text">Fuchsia — Melancholy Road</span></a>
-  </li>  
-    </ul>
-  </li>
   <li class="nav-item">
-    <a class="nav-link" href="https://research.monash.edu/en/persons/david-taylor-3"> 
+    <a class="nav-link" href="./fuchsia-melancholy-road.html"> 
+<span class="menu-text">Films</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://research.monash.edu/en/persons/david-taylor-3" target="_blank"> 
 <span class="menu-text">CV</span></a>
   </li>  
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item">
-    <a class="nav-link" href="https://bsky.app/profile/davetaylor.au"> 
+    <a class="nav-link" href="https://bsky.app/profile/davetaylor.au" target="_blank"> 
 <span class="menu-text"><iconify-icon role="img" inline="" icon="fa6-brands:bluesky" style="font-size: 1.1em;" aria-label="Icon bluesky from fa6-brands Iconify.design set." title="Bluesky"></iconify-icon></span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="https://x.com/davetayl_r"> 
+    <a class="nav-link" href="https://x.com/davetayl_r" target="_blank"> 
 <span class="menu-text"><iconify-icon role="img" inline="" icon="fa6-brands:x-twitter" style="font-size: 1.1em;" aria-label="Icon x-twitter from fa6-brands Iconify.design set." title="X"></iconify-icon></span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="https://github.com/davetayl-r"> 
+    <a class="nav-link" href="https://github.com/davetayl-r" target="_blank"> 
 <span class="menu-text"><iconify-icon role="img" inline="" icon="bi:github" style="font-size: 1.1em;" aria-label="Icon github from bi Iconify.design set." title="GitHub"></iconify-icon></span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="https://instagram.com/davetayl_r"> 
+    <a class="nav-link" href="https://instagram.com/davetayl_r" target="_blank"> 
 <span class="menu-text"><iconify-icon role="img" inline="" icon="fa6-brands:instagram" style="font-size: 1.1em;" aria-label="Icon instagram from fa6-brands Iconify.design set." title="Instagram"></iconify-icon></span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="https://www.linkedin.com/in/djataylor/"> 
+    <a class="nav-link" href="https://www.linkedin.com/in/djataylor/" target="_blank"> 
 <span class="menu-text"><iconify-icon role="img" inline="" icon="bi:linkedin" style="font-size: 1.1em;" aria-label="Icon linkedin from bi Iconify.design set." title="LinkedIn"></iconify-icon></span></a>
   </li>  
   <li class="nav-item">
@@ -175,34 +231,112 @@ gtag('config', 'G-KV4E3C6HT8', { 'anonymize_ip': true});
 <!-- margin-sidebar -->
     
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"></header>
 
 
 
 
-<div class="quarto-about-jolla">
-  <img src="img/my_image.jpg" class="about-image
-  round " style="height: 15em; width: 15em;">
- <header id="title-block-header" class="quarto-title-block default">
-<div class="quarto-title">
-<h1 class="title">Dave Taylor</h1>
+<section id="hi-im-dave." class="level1">
+<h1>Hi, I’m <span class="accent">Dave.</span></h1>
+<div class="lede">
+<p>An applied economist working to help policymakers make better, evidence-informed decisions in social welfare and human services.</p>
 </div>
-<div class="quarto-title-meta">
-  </div>
-</header><div id="about-block">
-</div>  
+<div class="dash">
+<div class="dash__main">
+<p><span class="df-label">About</span></p>
+<p>I’m a Research Fellow with the <a href="https://www.monash.edu/medicine/spahc/socialwork/datamatters">Data Matters</a> group at Monash University. My applied research seeks to help policymakers make better, evidence-informed decisions in social welfare and human services.</p>
+<p>Applying causal inference and meta-analytic methods, I’m interested in generating and synthesising evidence on the effectiveness, implementation, and economic impact of complex interventions that aim to improve human capital outcomes for vulnerable children and families.</p>
+<div class="bio-tag">
+<p>Applied economist. Bikepacker. Khachapuri fan.</p>
 </div>
-
-<section id="hi-im-dave" class="level1">
-<h1>Hi, I’m Dave</h1>
-<p>I’m a Research Fellow with the <a href="https://www.monash.edu/medicine/spahc/socialwork/datamatters">Data Matters</a> group at Monash University.</p>
-<p>My applied research seeks to help policymakers make better, evidence-informed decisions in social welfare and human services. Applying causal inference and meta-analytic methods, I’m interested in generating and synthesising evidence on the effectiveness, implementation, and economic impact of complex interventions that aim to improve human capital outcomes for vulnerable children and families.</p>
+</div>
+<div class="dash__side">
+<div class="portrait-frame">
+<p><img src="img/my_image.jpg" class="img-fluid" alt="Dave Taylor"></p>
+</div>
+</div>
+</div>
+<div id="listing-fields" class="quarto-listing quarto-listing-container-custom">
+<div class="df-fields">
+<p><a class="df-tag" href="tags.html#tag=Active Labour Market Programs">Active Labour Market Programs</a></p>
+<p><a class="df-tag" href="tags.html#tag=Care Leavers">Care Leavers</a></p>
+<p><a class="df-tag" href="tags.html#tag=Causal Inference">Causal Inference</a></p>
+<p><a class="df-tag" href="tags.html#tag=Impact Evaluation">Impact Evaluation</a></p>
+<p><a class="df-tag" href="tags.html#tag=Implementation Science">Implementation Science</a></p>
+<p><a class="df-tag" href="tags.html#tag=Meta-Analysis">Meta-Analysis</a></p>
+<p><a class="df-tag" href="tags.html#tag=Network Meta-Analysis">Network Meta-Analysis</a></p>
+<p><a class="df-tag" href="tags.html#tag=Propensity Scores">Propensity Scores</a></p>
+<p><a class="df-tag" href="tags.html#tag=Systematic Review">Systematic Review</a></p>
+<p><a class="df-tag" href="tags.html#tag=Youth Employment">Youth Employment</a></p>
+</div>
+<div class="listing-no-matching d-none">No matching items</div>
+</div>
 
 
 
 </section>
 
 </main> <!-- /main -->
+<!-- Cross-content tag system: (1) point Quarto's category pills at the Topics page;
+     (2) filter the Topics page by the #tag= hash. Loaded site-wide via include-after-body. -->
+<script>
+(function () {
+  function rewriteCats() {
+    document.querySelectorAll(".quarto-category").forEach(function (el) {
+      var a = el.tagName === "A" ? el : el.querySelector("a");
+      var label = (a || el).textContent.trim();
+      if (!label) return;
+      var href = "tags.html#tag=" + encodeURIComponent(label);
+      if (a) { a.setAttribute("href", href); }
+      else {
+        var link = document.createElement("a");
+        link.href = href; link.textContent = label;
+        el.textContent = ""; el.appendChild(link);
+      }
+    });
+  }
+  function applyFilter() {
+    var wrap = document.querySelector(".tag-items");
+    if (!wrap) return;
+    var m = location.hash.match(/tag=(.+)$/);
+    var tag = m ? decodeURIComponent(m[1].replace(/\+/g, " ")) : null;
+    var items = wrap.querySelectorAll(".tag-item");
+    var heading = document.getElementById("tag-active");
+    var clouds = document.querySelectorAll(".tag-cloud__tag");
+    if (tag) {
+      var tl = tag.toLowerCase(), n = 0;
+      items.forEach(function (it) {
+        var tags = (it.getAttribute("data-tags") || "").toLowerCase().split("|");
+        var show = tags.indexOf(tl) !== -1;
+        it.style.display = show ? "" : "none";
+        if (show) n++;
+      });
+      if (heading) {
+        // build with DOM APIs so `tag` (from the URL hash) is text, never HTML — avoids DOM XSS
+        heading.textContent = n + " item" + (n === 1 ? "" : "s") + " tagged “";
+        var strong = document.createElement("strong");
+        strong.textContent = tag;
+        var clear = document.createElement("a");
+        clear.href = "tags.html";
+        clear.textContent = "show all";
+        heading.appendChild(strong);
+        heading.appendChild(document.createTextNode("” · "));
+        heading.appendChild(clear);
+        heading.style.display = "";
+      }
+      clouds.forEach(function (a) { a.classList.toggle("is-active", (a.getAttribute("data-tag") || "").toLowerCase() === tl); });
+    } else {
+      items.forEach(function (it) { it.style.display = ""; });
+      if (heading) heading.style.display = "none";
+      clouds.forEach(function (a) { a.classList.remove("is-active"); });
+    }
+  }
+  function init() { rewriteCats(); applyFilter(); }
+  if (document.readyState !== "loading") init();
+  else document.addEventListener("DOMContentLoaded", init);
+  window.addEventListener("hashchange", applyFilter);
+})();
+</script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const isCodeAnnotation = (el) => {
@@ -282,6 +416,11 @@ gtag('config', 'G-KV4E3C6HT8', { 'anonymize_ip': true});
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
         }
       }
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
@@ -599,13 +738,13 @@ gtag('config', 'G-KV4E3C6HT8', { 'anonymize_ip': true});
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p><span class="faux-block"><i class="fa-brands fa-creative-commons" aria-label="creative-commons"></i> 2023-25 Dave Taylor</span></p>
+<p>© 2023–25 Dave Taylor</p>
 </div>   
     <div class="nav-footer-center">
-<p><span class="faux-block"><a href="https://orcid.org/0000-0001-8801-7488"><i class="fa-brands fa-orcid" aria-label="orcid"></i> <strong>ORCID</strong></a></span></p>
+<p><a href="https://orcid.org/0000-0001-8801-7488">ORCID 0000-0001-8801-7488</a></p>
 </div>
     <div class="nav-footer-right">
-<p><span class="faux-block">Made with <i class="fa-brands fa-r-project" aria-label="r-project"></i> and <a href="https://quarto.org/">Quarto</a></span> <span class="faux-block"><a href="https://github.com/davetayl-r/davetaylor-dot-au">View source at <i class="fa-brands fa-square-github" aria-label="square-github"></i></a></span></p>
+<p>Made with R &amp; Quarto · <a href="https://github.com/davetayl-r/davetaylor-dot-au">source</a></p>
 </div>
   </div>
 </footer>

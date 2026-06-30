@@ -1,10 +1,10 @@
 ---
 title: "Posts"
-listing: 
-  contents: posts 
-  type: grid 
-  sort: "date desc" 
-  categories: false 
+description: "Occasional notes, data sketches, and the odd bikepacking route."
+listing:
+  contents: posts
+  template: html/df-posts.ejs
+  sort: "date desc"
 ---
 
-I'm not entirely sure kind of occasional missives will end up here. You might find some updates to some projects that I'm working on, or even the odd bikepacking route!
+I'm not entirely sure what kind of occasional missives will end up here. You might find some updates to some projects that I'm working on, or even the odd bikepacking route!
